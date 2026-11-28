@@ -60,7 +60,10 @@ nav .btn{min-height:42px;padding:0 18px;font-size:.9rem}
 .proof p b{color:#fff;font:600 1.05rem Fraunces,serif}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .ecg{position:absolute;left:0;right:0;bottom:40px;height:90px;z-index:1;opacity:.55}
-.ecg path{fill:none;stroke:var(--mint);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s .4s ease-out forwards}
+.ecg path{fill:none;stroke:var(--mint);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s .3s ease-out forwards}
+.ecg .pulse{stroke:#fff;stroke-width:3;stroke-dasharray:.08 .92;stroke-dashoffset:1;opacity:0;filter:drop-shadow(0 0 6px var(--mint));animation:none}
+.go .ecg .pulse{opacity:1;animation:trace 3.2s linear infinite}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes draw{to{stroke-dashoffset:0}}
 .wave{position:absolute;bottom:-1px;left:0;width:100%;height:60px;z-index:3;color:var(--cream)}
 /* portrait */
@@ -198,7 +201,7 @@ footer a{color:var(--gold-2);font-weight:600}
 .dock{display:none}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.ecg path{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.ecg path{stroke-dashoffset:0}.ecg .pulse{display:none}}
 @media(max-width:920px){
 .links,nav .btn{display:none}
 .quotes{grid-template-columns:1fr}.q{padding:24px 20px 20px}.stories{padding:70px 0 10px}
@@ -250,7 +253,7 @@ footer a{color:var(--gold-2);font-weight:600}
 <div class="chip c2"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .7-5.3 4.7 1.6 7L12 17.3 5.7 21l1.6-7L2 9.3l7-.7Z"/></svg></span><span><b data-k="chipR">5.0 rating</b><span data-k="chipN">2,687 reviews</span></span></div>
 </div>
 </div>
-<svg class="ecg" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 H360 L380 50 L392 30 L404 70 L418 8 L434 86 L448 50 H720 L740 50 L752 30 L764 70 L778 8 L794 86 L808 50 H1080 L1100 50 L1112 30 L1124 70 L1138 8 L1154 86 L1168 50 H1440"/></svg>
+<svg class="ecg" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 50 H360 L380 50 L392 30 L404 70 L418 8 L434 86 L448 50 H720 L740 50 L752 30 L764 70 L778 8 L794 86 L808 50 H1080 L1100 50 L1112 30 L1124 70 L1138 8 L1154 86 L1168 50 H1440"/><path class="pulse" pathLength="1" d="M0 50 H360 L380 50 L392 30 L404 70 L418 8 L434 86 L448 50 H720 L740 50 L752 30 L764 70 L778 8 L794 86 L808 50 H1080 L1100 50 L1112 30 L1124 70 L1138 8 L1154 86 L1168 50 H1440"/></svg>
 <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 60V30C240 0 480 0 720 22s480 30 720 0v38Z"/></svg>
 </header>
 <section class="stats" aria-label="At a glance"><div class="wrap"><div>
