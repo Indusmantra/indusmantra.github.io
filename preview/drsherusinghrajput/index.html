@@ -46,10 +46,10 @@ nav .w{display:flex;justify-content:space-between;align-items:center;height:72px
 .mark{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:radial-gradient(circle,rgba(246,190,85,.25),transparent 70%)}
 .mark svg{width:20px;height:20px}
 .brand b{font-family:var(--fh);font-weight:400;font-size:1.05rem;display:block;line-height:1.15;white-space:nowrap}
-.brand small{font-size:.68rem;color:var(--mute);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.brand small{font-size:.68rem;color:var(--mute);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}:lang(hi) .brand small{letter-spacing:.02em;font-size:.74rem}
 .navr{display:flex;gap:10px;align-items:center;flex:none}
 .lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:rgba(255,255,255,.03)}
-.lang button{border:0;background:none;color:var(--mute);font:600 .78rem var(--fb);padding:.32rem .7rem;border-radius:99px;cursor:pointer}
+.lang button{border:0;background:none;color:var(--mute);font:600 .78rem var(--fb);padding:.32rem .7rem;border-radius:99px;cursor:pointer;position:relative}.lang button::after{content:"";position:absolute;inset:-8px -2px}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .navcall{display:none;border:1px solid var(--line);border-radius:99px;padding:.55rem 1.1rem;font-size:.85rem;font-weight:600;background:rgba(255,255,255,.04)}
 @media(min-width:820px){.navcall{display:inline-block}}
@@ -58,11 +58,11 @@ nav .w{display:flex;justify-content:space-between;align-items:center;height:72px
 .hero{position:relative;z-index:10;overflow:hidden;isolation:isolate}@media(min-width:960px){.hero{min-height:min(100vh,1000px)}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 50% at 70% 40%,rgba(31,179,138,.16),transparent 70%),radial-gradient(40% 40% at 20% 90%,rgba(232,154,43,.08),transparent 70%)}
 .grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.viz{position:absolute;z-index:0;top:0;left:50%;width:min(125vw,760px);aspect-ratio:1;transform:translateX(-50%);-webkit-mask:radial-gradient(closest-side,#000 58%,transparent 100%);mask:radial-gradient(closest-side,#000 58%,transparent 100%)}
-@media(min-width:960px){.viz{left:auto;right:-4%;top:50%;transform:translateY(-50%);width:min(64vw,900px)}}
+.viz{position:absolute;z-index:0;top:0;left:50%;width:min(100vw,620px);aspect-ratio:1;transform:translateX(-50%);-webkit-mask:linear-gradient(180deg,rgba(0,0,0,.3) 0,#000 20%,#000 78%,transparent 100%);mask:linear-gradient(180deg,rgba(0,0,0,.3) 0,#000 20%,#000 78%,transparent 100%)}
+@media(min-width:960px){.viz{left:auto;right:-4%;top:50%;transform:translateY(-50%);width:min(64vw,900px);-webkit-mask:radial-gradient(closest-side,#000 74%,transparent 100%);mask:radial-gradient(closest-side,#000 74%,transparent 100%)}}
 .viz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .breath{position:absolute;inset:0;transform-origin:50% 55%;animation:breathe 6s cubic-bezier(.45,0,.35,1) infinite}
-.base{filter:saturate(1.15) brightness(1.12) contrast(1.04)}
+.base{filter:saturate(1.1) brightness(1.06) contrast(1.03)}
 .glow{mix-blend-mode:screen;filter:brightness(1.3) saturate(1.3);-webkit-mask:radial-gradient(circle at 50% 50%,#000 0,#000 calc(var(--r) - 10%),transparent var(--r));mask:radial-gradient(circle at 50% 50%,#000 0,#000 calc(var(--r) - 10%),transparent var(--r));animation:fill 6s cubic-bezier(.45,0,.35,1) infinite}
 .halo{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(246,190,85,.22),transparent 65%);filter:blur(30px);animation:halo 6s ease-in-out infinite}
 .air{position:absolute;left:50%;top:4%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#FFE3A3;box-shadow:0 0 10px 3px rgba(246,190,85,.8);opacity:0;animation:air 6s cubic-bezier(.45,0,.35,1) infinite}
@@ -77,13 +77,13 @@ nav .w{display:flex;justify-content:space-between;align-items:center;height:72px
 .label .i{animation:li 6s infinite}.label .o{animation:lo 6s infinite}
 @keyframes li{0%,48%{opacity:1}52%,100%{opacity:0}}
 @keyframes lo{0%,48%{opacity:0}52%,96%{opacity:1}100%{opacity:0}}
-.content{position:relative;z-index:4;padding:0 0 48px;background:linear-gradient(180deg,transparent 0,rgba(3,9,11,.86) 30%,var(--bg) 60%)}
+.content{position:relative;z-index:4;padding:0 0 48px;background:linear-gradient(180deg,transparent 0,transparent min(96vw,600px),rgba(3,9,11,.86) min(112vw,700px),var(--bg) min(130vw,800px))}
 @media(min-width:960px){.content{background:linear-gradient(90deg,var(--bg) 0,rgba(3,9,11,.9) 38%,transparent 62%);padding:0;min-height:min(100vh,1000px);display:flex;align-items:center}}
-.copy{max-width:640px;padding-top:calc(62vw + 160px)}
+.copy{max-width:640px;padding-top:calc(min(100vw,620px) + min(57.6vw,267px) - 6px)}
 @media(min-width:960px){.copy{padding-top:40px}}
 h1{font-family:var(--fh);font-weight:400;font-size:clamp(2.5rem,10vw,4.6rem);line-height:1.05;margin:1rem 0 .3rem;white-space:nowrap}
 :lang(en) h1{font-family:var(--fs);font-size:clamp(2.6rem,10.5vw,5rem)}
-.en{font-family:var(--fs);font-style:italic;font-size:clamp(1.3rem,3.6vw,2rem);color:var(--teal);line-height:1.1}
+.en{font-family:var(--fs);font-style:italic;font-size:clamp(1.3rem,3.6vw,2rem);color:var(--teal);line-height:1.1}:lang(hi) .en{font-family:var(--fh);font-style:normal;font-size:clamp(1.15rem,3.2vw,1.7rem);line-height:1.3}
 .spec{margin-top:1.1rem;font-size:1.05rem;color:var(--mute);max-width:46ch}
 .spec b{color:var(--ink);font-weight:500}
 .creds{display:grid;grid-template-columns:repeat(3,1fr);margin:1.6rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -91,6 +91,7 @@ h1{font-family:var(--fh);font-weight:400;font-size:clamp(2.5rem,10vw,4.6rem);lin
 .creds>div+div{padding-left:1rem;border-left:1px solid var(--line)}
 .creds b{display:block;font-family:var(--fs);font-size:1.35rem;font-weight:400;line-height:1.1}
 @media(min-width:960px){.creds b{font-size:1.6rem}}
+.creds b [data-l=hi]{font-family:var(--fh);font-size:.92em}
 .creds span{font-size:.75rem;color:var(--mute)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;border-radius:99px;padding:1rem 1.5rem;font-weight:600;font-size:.95rem;transition:transform .25s,box-shadow .25s;border:0;cursor:pointer;font-family:var(--fb)}
@@ -98,11 +99,12 @@ h1{font-family:var(--fh);font-weight:400;font-size:clamp(2.5rem,10vw,4.6rem);lin
 .btn svg{width:18px;height:18px;flex:none}
 .btn.p{background:linear-gradient(135deg,var(--amber),var(--amber-2));color:#1A1205;box-shadow:0 14px 40px -12px rgba(246,190,85,.6)}
 .btn.g{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);backdrop-filter:blur(10px)}
-.card{position:absolute;z-index:6;display:flex;align-items:center;gap:.8rem;padding:.6rem 1rem .6rem .6rem;border-radius:18px;border:1px solid var(--line);background:rgba(7,20,23,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 50px -20px #000;left:16px;right:16px;top:calc(72px + 62vw)}
-.card img{width:46px;height:46px;border-radius:12px;object-fit:cover}
-.card b{display:block;font-size:.9rem}
-.card span{font-size:.74rem;color:var(--mute)}
-@media(min-width:960px){.card{left:auto;right:6%;top:auto;bottom:14%}.card img{width:54px;height:54px}}
+.card{position:absolute;z-index:6;left:50%;transform:translateX(-50%);top:calc(min(100vw,620px) - 64px);width:min(54vw,250px);text-align:center}
+.card img{display:block;width:100%;height:auto;aspect-ratio:372/397;object-fit:cover;border-radius:26px;border:1px solid rgba(63,230,181,.4);box-shadow:0 0 0 6px rgba(3,9,11,.6),0 0 70px -4px rgba(63,230,181,.45),0 30px 60px -18px #000}
+.card>div{position:relative;display:inline-block;margin-top:-22px;padding:.5rem .95rem;border-radius:14px;border:1px solid var(--line);background:rgba(7,20,23,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);white-space:nowrap;box-shadow:0 14px 30px -14px #000}
+.card b{display:block;font-size:.86rem}
+.card span{font-size:.7rem;color:var(--mute)}
+@media(min-width:960px){.card{left:auto;right:5%;top:auto;bottom:8%;transform:none;width:240px}}
 
 /* sections */
 section{padding:88px 0;position:relative}
@@ -184,8 +186,8 @@ section{padding:88px 0;position:relative}
 .addr{margin-top:16px;color:var(--mute)}
 .addr a{color:var(--teal);font-weight:600}
 
-details{border-bottom:1px solid var(--line);padding:18px 0}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;font-size:1.1rem;font-weight:500}
+details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;list-style:none;display:flex;padding:10px 0;min-height:44px;align-items:center;justify-content:space-between;gap:12px;font-size:1.1rem;font-weight:500}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--amber);font-family:var(--fs);font-size:1.6rem;line-height:1}
 details[open] summary::after{content:"–"}
@@ -203,12 +205,12 @@ details p{margin-top:10px;color:var(--mute)}
 </style>
 </head>
 <body>
-<div class="im-ribbon ribbon">Private preview designed for <b>Dr Sheru Singh Rajput</b> by Indus Mantra · not public or searchable</div>
+<div class="im-ribbon ribbon"><span data-l="hi"><b>डॉ. शेरू सिंह राजपूत</b> के लिए इंडस मंत्रा का निजी प्रीव्यू · सार्वजनिक नहीं, सर्च में नहीं दिखता</span><span data-l="en">Private preview designed for <b>Dr Sheru Singh Rajput</b> by Indus Mantra · not public or searchable</span></div>
 
 <section class="hero" id="top" style="padding:0">
   <nav id="nav" data-stick="#top"><div class="w">
     <a class="brand" href="#top"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#F6BE55" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8M12 11c-1 1.5-3 2-4.5 4.5S6 21 7.5 21 11 19 11 16v-3M12 11c1 1.5 3 2 4.5 4.5S18 21 16.5 21 13 19 13 16v-3"/></svg></span>
-      <span><b><span data-l="hi">डॉ. शेरू सिंह राजपूत</span><span data-l="en">Dr Sheru Singh Rajput</span></b><small>Lung &amp; Chest · Gwalior</small></span></a>
+      <span><b><span data-l="hi">डॉ. शेरू सिंह राजपूत</span><span data-l="en">Dr Sheru Singh Rajput</span></b><small><span data-l="hi">फेफड़े और छाती · ग्वालियर</span><span data-l="en">Lung &amp; Chest · Gwalior</span></small></span></a>
     <div class="navr"><div class="lang" role="group" aria-label="Language"><button type="button" data-set="hi" aria-pressed="true">हिं</button><button type="button" data-set="en" aria-pressed="false">EN</button></div><a class="navcall" href="tel:+919981575690">99815 75690</a></div>
   </div></nav>
 
@@ -221,16 +223,16 @@ details p{margin-top:10px;color:var(--mute)}
     </div>
   </div>
   <div class="label" aria-hidden="true"><span class="i">साँस अंदर — Inhale</span><span class="o">साँस बाहर — Exhale</span></div>
-  <div class="card"><img src="/assets/drsherusinghrajput/photo.webp" alt="Dr Sheru Singh Rajput" width="372" height="397"><div><b>Assistant Professor</b><span>Jayarogya Hospital (JAH), Gwalior</span></div></div>
+  <div class="card"><img src="/assets/drsherusinghrajput/photo.webp" alt="Dr Sheru Singh Rajput" width="372" height="397"><div><b><span data-l="hi">असिस्टेंट प्रोफेसर</span><span data-l="en">Assistant Professor</span></b><span><span data-l="hi">जयारोग्य हॉस्पिटल (JAH), ग्वालियर</span><span data-l="en">Jayarogya Hospital (JAH), Gwalior</span></span></div></div>
 
   <div class="content"><div class="w"><div class="copy">
     <span class="eyebrow"><i></i><span data-l="hi">फेफड़ों और साँस के विशेषज्ञ</span><span data-l="en">Lung &amp; breathing specialist</span></span>
     <h1><span data-l="hi">डॉ. शेरू सिंह राजपूत</span><span data-l="en">Dr Sheru Singh Rajput</span></h1>
-    <p class="en"><span data-l="hi">Lung &amp; breathing specialist</span><span data-l="en">डॉ. शेरू सिंह राजपूत · पल्मोनोलॉजिस्ट</span></p>
+    <p class="en"><span data-l="hi">पल्मोनोलॉजिस्ट · ग्वालियर</span><span data-l="en">Pulmonologist · Gwalior</span></p>
     <p class="spec"><span data-l="hi"><b>एलर्जी, अस्थमा, टीबी, पुरानी खाँसी और साँस की हर तकलीफ़</b> का इलाज। फेफड़ों की जाँच (PFT, ब्रोंकोस्कोपी, स्लीप टेस्ट) क्लिनिक में ही।</span><span data-l="en"><b>Allergy, asthma, TB, chronic cough and every breathing problem.</b> Lung tests (PFT, bronchoscopy, sleep test) at the clinic itself.</span></p>
     <div class="creds">
-      <div><b>MD, DNB</b><span>Pulmonary Medicine</span></div>
-      <div><b>11+ yrs</b><span data-l="hi">अनुभव</span><span data-l="en">experience</span></div>
+      <div><b>MD, DNB</b><span><span data-l="hi">पल्मोनरी मेडिसिन</span><span data-l="en">Pulmonary Medicine</span></span></div>
+      <div><b><span data-l="hi">11+ वर्ष</span><span data-l="en">11+ yrs</span></b><span data-l="hi">अनुभव</span><span data-l="en">experience</span></div>
       <div><b>4.9 ★</b><span data-l="hi">856 Google रिव्यू</span><span data-l="en">856 Google reviews</span></div>
     </div>
     <div class="ctas">
@@ -294,7 +296,7 @@ details p{margin-top:10px;color:var(--mute)}
     <h2 style="margin:.7rem 0 1rem"><span data-l="hi">बड़े अस्पताल का अनुभव, <em>आपके पास</em></span><span data-l="en">Big-hospital experience, <em>close to home</em></span></h2>
     <p class="lead"><span data-l="hi">डॉ. शेरू सिंह राजपूत जयारोग्य हॉस्पिटल (1000 बिस्तर), ग्वालियर में असिस्टेंट प्रोफेसर हैं। बहोड़ापुर के आनंद नगर में उनका क्लिनिक एलर्जी, अस्थमा, टीबी और छाती व श्वास रोगों का इलाज करता है।</span><span data-l="en">Dr Sheru Singh Rajput is an Assistant Professor at Jayarogya Hospital (1,000 beds), Gwalior. His clinic in Anand Nagar, Bahodapur treats allergy, asthma, TB and all chest and breathing problems.</span></p>
     <ul class="cl">
-      <li><i>i.</i><span>MBBS, MD, DNB (Pulmonary Medicine)</span></li>
+      <li><i>i.</i><span><span data-l="hi">MBBS, MD, DNB (पल्मोनरी मेडिसिन)</span><span data-l="en">MBBS, MD, DNB (Pulmonary Medicine)</span></span></li>
       <li><i>ii.</i><span><span data-l="hi">असिस्टेंट प्रोफेसर, जयारोग्य हॉस्पिटल (JAH), ग्वालियर</span><span data-l="en">Assistant Professor, Jayarogya Hospital (JAH), Gwalior</span></span></li>
       <li><i>iii.</i><span><span data-l="hi">11+ वर्षों का अनुभव</span><span data-l="en">11+ years of experience</span></span></li>
       <li><i>iv.</i><span><span data-l="hi">कंप्यूटराइज़्ड स्पाइरोमेट्री, ब्रोंकोस्कोपी, स्लीप टेस्ट</span><span data-l="en">Computerised spirometry, bronchoscopy, sleep test</span></span></li>
@@ -315,7 +317,7 @@ details p{margin-top:10px;color:var(--mute)}
     </div>
   </div>
   <div class="qs">
-    <figure class="q reveal"><span class="mk">“</span><p>An excellent doctor with great knowledge, a caring attitude, and a patient-friendly approach. Highly recommended for the quality of treatment and professional behavior.</p><footer><i>U</i><span><b>Umesh Sharma</b><small>Google · Oct 2026</small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p>Best doctor in gwalior. Very polite n humble.Gives the best treatment for your problems.</p><footer><i>N</i><span><b>Nrj Jais</b><small>Google · Oct 2026</small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p>I was very troubled by allergies and consulted several doctors, but nothing worked. Then I met with Dr. Rajput and received treatment. Now I am completely fine.</p><footer><i>A</i><span><b>Anshul Jha</b><small>Google · Jan 2026</small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p>Dr solved my 4 year allergi dease dr behavior very support fully and staff very friendly</p><footer><i>S</i><span><b>Shiva Gosmi</b><small>Google · Sep 2026</small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p>Excellent treatment of allergy in Gwalior , specialist in chest..calm and listens to the problems very patiently.</p><footer><i>D</i><span><b>Deepa Srivastava</b><small>Google · Nov 2024</small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p>Best doctor in gwalior. He helped me in my asthma. He is very friendly … and nice person.</p><footer><i>S</i><span><b>Sachin Bansal</b><small>Google · Nov 2025</small></span></footer></figure>
+    <figure class="q reveal" translate="no"><span class="mk">“</span><p>An excellent doctor with great knowledge, a caring attitude, and a patient-friendly approach. Highly recommended for the quality of treatment and professional behavior.</p><footer><i>U</i><span><b>Umesh Sharma</b><small>Google · Oct 2026</small></span></footer></figure><figure class="q reveal" translate="no"><span class="mk">“</span><p>Best doctor in gwalior. Very polite n humble.Gives the best treatment for your problems.</p><footer><i>N</i><span><b>Nrj Jais</b><small>Google · Oct 2026</small></span></footer></figure><figure class="q reveal" translate="no"><span class="mk">“</span><p>I was very troubled by allergies and consulted several doctors, but nothing worked. Then I met with Dr. Rajput and received treatment. Now I am completely fine.</p><footer><i>A</i><span><b>Anshul Jha</b><small>Google · Jan 2026</small></span></footer></figure><figure class="q reveal" translate="no"><span class="mk">“</span><p>Dr solved my 4 year allergi dease dr behavior very support fully and staff very friendly</p><footer><i>S</i><span><b>Shiva Gosmi</b><small>Google · Sep 2026</small></span></footer></figure><figure class="q reveal" translate="no"><span class="mk">“</span><p>Excellent treatment of allergy in Gwalior , specialist in chest..calm and listens to the problems very patiently.</p><footer><i>D</i><span><b>Deepa Srivastava</b><small>Google · Nov 2024</small></span></footer></figure><figure class="q reveal" translate="no"><span class="mk">“</span><p>Best doctor in gwalior. He helped me in my asthma. He is very friendly … and nice person.</p><footer><i>S</i><span><b>Sachin Bansal</b><small>Google · Nov 2025</small></span></footer></figure>
   </div>
   <p class="note"><span data-l="hi">रिव्यू Google Maps से, जैसे लिखे गए वैसे ही।</span><span data-l="en">Reviews quoted word for word from Google Maps.</span> <a href="https://www.google.com/maps/place/?q=place_id:ChIJCxQ_a17GdjkRSX9S0VNPaxw" rel="noopener"><span data-l="hi">सभी रिव्यू पढ़ें →</span><span data-l="en">Read all reviews →</span></a></p>
 </div></section>
@@ -348,8 +350,8 @@ details p{margin-top:10px;color:var(--mute)}
 </div></section>
 
 <footer class="foot"><div class="w">
-  <div><b><span data-l="hi">डॉ. शेरू सिंह राजपूत</span><span data-l="en">Dr Sheru Singh Rajput</span></b><br>MBBS, MD, DNB (Pulmonary Medicine) · Gwalior · <a href="https://www.instagram.com/dr.sherusinghrajputchest/" rel="noopener">Instagram</a></div>
-  <div>Website by <a href="https://indusmantra.com" rel="noopener">Indus Mantra</a> · 7803018483</div>
+  <div><b><span data-l="hi">डॉ. शेरू सिंह राजपूत</span><span data-l="en">Dr Sheru Singh Rajput</span></b><br><span data-l="hi">MBBS, MD, DNB (पल्मोनरी मेडिसिन) · ग्वालियर</span><span data-l="en">MBBS, MD, DNB (Pulmonary Medicine) · Gwalior</span> · <a href="https://www.instagram.com/dr.sherusinghrajputchest/" rel="noopener">Instagram</a></div>
+  <div><span data-l="hi">वेबसाइट:</span><span data-l="en">Website by</span> <a href="https://indusmantra.com" rel="noopener">Indus Mantra</a> · 7803018483</div>
 </div></footer>
 
 <div class="dock">
