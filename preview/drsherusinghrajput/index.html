@@ -55,14 +55,14 @@ nav .w{display:flex;justify-content:space-between;align-items:center;height:72px
 @media(min-width:820px){.navcall{display:inline-block}}
 
 /* hero */
-.hero{position:relative;overflow:hidden;isolation:isolate}@media(min-width:960px){.hero{min-height:min(100vh,1000px)}}
+.hero{position:relative;z-index:10;overflow:hidden;isolation:isolate}@media(min-width:960px){.hero{min-height:min(100vh,1000px)}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 50% at 70% 40%,rgba(31,179,138,.16),transparent 70%),radial-gradient(40% 40% at 20% 90%,rgba(232,154,43,.08),transparent 70%)}
 .grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .viz{position:absolute;z-index:0;top:0;left:50%;width:min(125vw,760px);aspect-ratio:1;transform:translateX(-50%);-webkit-mask:radial-gradient(closest-side,#000 58%,transparent 100%);mask:radial-gradient(closest-side,#000 58%,transparent 100%)}
 @media(min-width:960px){.viz{left:auto;right:-4%;top:50%;transform:translateY(-50%);width:min(64vw,900px)}}
 .viz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .breath{position:absolute;inset:0;transform-origin:50% 55%;animation:breathe 6s cubic-bezier(.45,0,.35,1) infinite}
-.base{filter:saturate(1.05) brightness(.92)}
+.base{filter:saturate(1.15) brightness(1.12) contrast(1.04)}
 .glow{mix-blend-mode:screen;filter:brightness(1.3) saturate(1.3);-webkit-mask:radial-gradient(circle at 50% 50%,#000 0,#000 calc(var(--r) - 10%),transparent var(--r));mask:radial-gradient(circle at 50% 50%,#000 0,#000 calc(var(--r) - 10%),transparent var(--r));animation:fill 6s cubic-bezier(.45,0,.35,1) infinite}
 .halo{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(246,190,85,.22),transparent 65%);filter:blur(30px);animation:halo 6s ease-in-out infinite}
 .air{position:absolute;left:50%;top:4%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#FFE3A3;box-shadow:0 0 10px 3px rgba(246,190,85,.8);opacity:0;animation:air 6s cubic-bezier(.45,0,.35,1) infinite}
@@ -109,7 +109,7 @@ section{padding:88px 0;position:relative}
 .sh{display:grid;gap:14px;margin-bottom:40px;max-width:760px}
 .plain{display:grid;gap:20px;align-items:center;padding:28px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,rgba(63,230,181,.07),rgba(246,190,85,.05))}
 @media(min-width:860px){.plain{grid-template-columns:auto 1fr;padding:34px 40px}}
-.plain .big{font-family:var(--fs);font-style:italic;font-size:clamp(2.2rem,6vw,3.6rem);color:var(--amber);line-height:1}
+.plain .big{font-family:var(--fs);font-style:italic;font-size:clamp(2.2rem,6vw,3.6rem);color:var(--amber);line-height:1}:lang(hi) .plain .big{font-family:var(--fh);font-style:normal;font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.25}
 .plain p{font-size:1.1rem;color:var(--mute)}
 .plain p b{color:var(--ink);font-weight:600}
 .sym{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden;grid-template-columns:1fr}
@@ -177,10 +177,10 @@ section{padding:88px 0;position:relative}
 .hours li.today>span:first-child::after{content:" ●";color:var(--teal)}
 .hours span:last-child{text-align:right}
 .phones{display:grid;gap:10px;margin-top:18px}
-.mapbtn{display:block;width:100%;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;aspect-ratio:16/10;position:relative;color:var(--ink);font:600 .95rem var(--fb);background:radial-gradient(circle at 50% 40%,rgba(63,230,181,.18),transparent 60%),var(--bg2)}
-.mapbtn svg{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:44px;height:44px;color:var(--amber)}
-.mapbtn>span{position:absolute;inset:auto 0 18px 0;text-align:center}
-.mapbtn iframe{width:100%;height:100%;border:0;filter:invert(.9) hue-rotate(180deg) saturate(.6)}
+.map{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--bg2)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapwrap .locate{position:static;margin-top:12px;width:100%;justify-content:center}.locate{display:inline-flex;align-items:center;gap:.45rem;padding:.65rem 1rem;border-radius:99px;background:rgba(3,9,11,.82);border:1px solid rgba(246,190,85,.45);color:var(--ink);font:600 .85rem var(--fb);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px -10px #000}
+.locate svg{width:18px;height:18px;color:var(--amber);flex:none}
 .addr{margin-top:16px;color:var(--mute)}
 .addr a{color:var(--teal);font-weight:600}
 
@@ -243,7 +243,7 @@ details p{margin-top:10px;color:var(--mute)}
 
 <section style="padding-top:40px;padding-bottom:20px"><div class="w">
   <div class="plain reveal">
-    <span class="big"><span data-l="hi">यानी…</span><span data-l="en">In short…</span></span>
+    <span class="big"><span data-l="hi">आसान शब्दों में</span><span data-l="en">In short…</span></span>
     <p><span data-l="hi"><b>पल्मोनोलॉजिस्ट यानी फेफड़ों के डॉक्टर।</b> खाँसी नहीं जा रही, साँस फूलती है, सीने में घरघराहट है, बार-बार एलर्जी होती है या टीबी का शक है, तो यही सही डॉक्टर हैं।</span><span data-l="en"><b>A pulmonologist is a lung doctor.</b> If a cough won't go away, you get breathless, your chest wheezes, allergies keep coming back or you suspect TB, this is the right doctor.</span></p>
   </div>
 </div></section>
@@ -333,7 +333,7 @@ details p{margin-top:10px;color:var(--mute)}
       </div>
     </div>
     <div class="panel reveal">
-      <button class="mapbtn" type="button" aria-label="Show map" data-map="https://www.google.com/maps?q=26.2353477,78.1518195&amp;z=16&amp;output=embed"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span><span data-l="hi">नक्शा देखें</span><span data-l="en">Tap to show map</span></span></button>
+      <div class="mapwrap"><div class="map"><iframe title="Clinic location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=26.2353477,78.1518195&amp;t=h&amp;z=17&amp;output=embed"></iframe></div><a class="locate" href="https://www.google.com/maps/search/?api=1&amp;query=26.2353477,78.1518195&amp;query_place_id=ChIJCxQ_a17GdjkRSX9S0VNPaxw" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-l="hi">Google Maps में खोलें</span><span data-l="en">Open in Google Maps</span></a></div>
       <p class="addr"><span data-l="hi">आनंद नगर, सब्ज़ी मंडी के पास (SBI ATM के पास), डबल रोड, बहोड़ापुर, ग्वालियर (म.प्र.) 474012</span><span data-l="en">Anand Nagar, near Sabzi Mandi (near SBI ATM), Double Road, Bahodapur, Gwalior, MP 474012</span><br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=26.2353477,78.1518195" rel="noopener"><span data-l="hi">रास्ता देखें →</span><span data-l="en">Get directions →</span></a></p>
     </div>
   </div>
