@@ -93,6 +93,9 @@
     .toast{bottom:calc(98px + env(safe-area-inset-bottom) + var(--kb,0px));font-size:.6rem;letter-spacing:.14em;text-indent:.14em;white-space:nowrap;padding:13px 18px}
     main{padding-bottom:calc(16vh + 40px + env(safe-area-inset-bottom))}
   }
+
+  /* hide the iOS play button if autoplay is blocked (e.g. Low Power Mode) */
+  video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
 </style>
 </head>
 <body>
@@ -164,6 +167,9 @@
   function show(){v.classList.add('ready')}
   if(v.readyState>=3)show();else v.addEventListener('canplay',show);
   v.play&&v.play().catch(function(){show()});
+  // if the phone blocked autoplay, start the video on the first touch
+  function kick(){if(v.paused){v.play().catch(function(){})}}
+  ['touchstart','pointerdown','click','scroll'].forEach(function(t){document.addEventListener(t,kick,{once:true,passive:true})});
 </script>
 </body>
 </html>
