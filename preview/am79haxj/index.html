@@ -39,7 +39,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .links a:hover{color:#fff}
 nav .btn{min-height:42px;padding:0 18px;font-size:.9rem}
 /* hero */
-.hero{position:relative;background:radial-gradient(1200px 600px at 85% 10%,#16695C 0%,transparent 60%),radial-gradient(800px 500px at 0% 100%,#0D4A41 0%,transparent 60%),var(--deep);color:#fff;overflow:hidden;padding:70px 0 120px}
+.hero{position:relative;background:radial-gradient(1200px 600px at 85% 10%,#16695C 0%,transparent 60%),radial-gradient(800px 500px at 0% 100%,#0D4A41 0%,transparent 60%),var(--deep);color:#fff;overflow:hidden;padding:70px 0 150px}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:7px 7px}
 .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 70%);pointer-events:none}
 .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
@@ -59,7 +59,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:.9rem}
 .proof p{font-size:.9rem;color:#B9D3CB;line-height:1.35}
 .proof p b{color:#fff;font:600 1.05rem Fraunces,serif}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.ecg{position:absolute;left:0;right:0;bottom:40px;height:90px;z-index:1;opacity:.55}
+.ecg{position:absolute;left:0;right:0;bottom:66px;height:84px;z-index:1;opacity:.55}
 .ecg path{fill:none;stroke:var(--mint);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s .3s ease-out forwards}
 .ecg .pulse{stroke:#fff;stroke-width:3;stroke-dasharray:.08 .92;stroke-dashoffset:1;opacity:0;filter:drop-shadow(0 0 6px var(--mint));animation:none}
 .go .ecg .pulse{opacity:1;animation:trace 3.2s linear infinite}
@@ -185,14 +185,14 @@ form .btn{width:100%;margin-top:6px}
 .mapbtn iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .addr{margin-top:14px;color:var(--muted);font-size:.95rem}
 .addr a{color:var(--brand);font-weight:700}
-.about,.care,.steps,.stories,.band,.book,.faq,footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.about,.care,.steps,.stories,.band,.book,.faq,footer{content-visibility:auto;contain-intrinsic-block-size:auto 900px}
 /* stories */
 .stories{padding:96px 0 20px}
 .stories .head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:28px;flex-wrap:wrap}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .tags span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.86rem;font-weight:600}
 .tags b{color:#9A6B12;margin-left:6px}
-.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.quotes>*{min-width:0;margin:0}
 .q{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:30px 30px 24px;box-shadow:0 24px 50px -40px rgba(16,33,30,.5)}
 .q::before{content:"“";position:absolute;top:8px;right:22px;font:600 5.5rem/1 Fraunces,serif;color:#EFE3C8}
 .q .st{color:var(--gold);letter-spacing:2px;font-size:.95rem}
@@ -225,8 +225,8 @@ footer a{color:var(--gold-2);font-weight:600}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.ecg path{stroke-dashoffset:0}.ecg .pulse{display:none}}
 @media(max-width:920px){
 .links,nav .btn{display:none}
-.quotes{grid-template-columns:1fr}.q{padding:24px 20px 20px}.stories{padding:70px 0 10px}
-.hero{padding:34px 0 110px}
+.quotes{grid-template-columns:minmax(0,1fr)}.q{padding:24px 20px 20px}.stories{padding:70px 0 10px}
+.hero{padding:34px 0 160px}
 .hero .wrap,.about .wrap,.book .wrap,.faq .wrap,.steps .box{grid-template-columns:1fr;gap:36px}
 .portrait{order:-1;width:min(340px,90%)}
 .chip{font-size:.74rem;padding:8px 12px 8px 8px}.chip b{font-size:.84rem}.chip .ic{width:30px;height:30px}
