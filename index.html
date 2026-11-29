@@ -46,13 +46,6 @@
     h1{font-size:1.45rem;letter-spacing:.42em;text-indent:.42em;white-space:nowrap}
     .rule{margin-top:18px;gap:12px}
     .rule span{width:15vw}
-    .dock.open{height:268px;border-radius:26px;width:92vw}
-    .dock .in{flex-direction:column;align-items:stretch;gap:2px;padding:22px 20px}
-    .dock .sep{display:none}.dock .n,.dock .p,.dock .m{flex:none}
-    .dock .f{font-size:16px;border-bottom:1px solid rgba(255,255,255,.14)}
-    .dock .send{align-self:flex-end;margin-top:8px}
-    .toast{bottom:calc(100px + env(safe-area-inset-bottom));font-size:.64rem;letter-spacing:.18em}
-    main{padding-bottom:calc(16vh + 40px + env(safe-area-inset-bottom))}
   }
 
   /* ---- contact dock ---- */
@@ -82,6 +75,22 @@
   .toast.show{opacity:1;transform:translate(-50%,0)}
   .toast.err{color:#f0b3b0;border-color:rgba(192,80,77,.5)}
   main{padding-bottom:calc(14vh + 36px)}
+
+  /* ---- contact dock: phone layout (must stay LAST so it wins) ---- */
+  .dock{bottom:calc(28px + env(safe-area-inset-bottom) + var(--kb,0px))}
+  .toast{bottom:calc(112px + env(safe-area-inset-bottom) + var(--kb,0px))}
+  @media (max-width:600px){
+    .dock.open{width:calc(100% - 24px);height:206px;border-radius:26px}
+    .dock .in{display:grid;grid-template-columns:1fr 48px;grid-template-rows:auto auto auto;column-gap:12px;row-gap:2px;align-content:center;padding:14px 20px 14px 22px}
+    .dock .sep{display:none}
+    .dock .n,.dock .p{grid-column:1 / -1;flex:none}
+    .dock .m{grid-column:1;grid-row:3;flex:none}
+    .dock .send{grid-column:2;grid-row:3;align-self:end;margin:0}
+    .dock .f{font-size:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);width:100%}
+    .dock .f:focus{border-bottom-color:#e8b45a}
+    .toast{font-size:.64rem;letter-spacing:.18em}
+    main{padding-bottom:calc(16vh + 40px + env(safe-area-inset-bottom))}
+  }
 </style>
 </head>
 <body>
@@ -123,6 +132,12 @@
   dock.querySelector('.lbl').onclick=function(){dock.classList.add('open');setTimeout(function(){form.name.focus()},750)};
   document.addEventListener('click',function(e){if(!dock.contains(e.target))dock.classList.remove('open')});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')dock.classList.remove('open')});
+
+  if(window.visualViewport){
+    var vv=window.visualViewport;
+    function lift(){var kb=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);document.documentElement.style.setProperty('--kb',kb+'px')}
+    vv.addEventListener('resize',lift);vv.addEventListener('scroll',lift);lift();
+  }
   function flag(el){el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad')}
   form.onsubmit=function(e){
     e.preventDefault();
