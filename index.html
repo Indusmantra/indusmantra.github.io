@@ -46,7 +46,42 @@
     h1{font-size:1.45rem;letter-spacing:.42em;text-indent:.42em;white-space:nowrap}
     .rule{margin-top:18px;gap:12px}
     .rule span{width:15vw}
+    .dock.open{height:268px;border-radius:26px;width:92vw}
+    .dock .in{flex-direction:column;align-items:stretch;gap:2px;padding:22px 20px}
+    .dock .sep{display:none}.dock .n,.dock .p,.dock .m{flex:none}
+    .dock .f{font-size:16px;border-bottom:1px solid rgba(255,255,255,.14)}
+    .dock .send{align-self:flex-end;margin-top:8px}
+    .toast{bottom:calc(100px + env(safe-area-inset-bottom));font-size:.64rem;letter-spacing:.18em}
+    main{padding-bottom:calc(16vh + 40px + env(safe-area-inset-bottom))}
   }
+
+  /* ---- contact dock ---- */
+  .dock{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;width:170px;height:56px;border-radius:999px;
+    background:rgba(10,10,10,.55);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden;
+    transition:width .9s cubic-bezier(.77,0,.18,1),height .9s cubic-bezier(.77,0,.18,1),border-radius .9s cubic-bezier(.77,0,.18,1),box-shadow .6s,background .6s}
+  .dock:not(.open):hover{box-shadow:0 0 50px rgba(232,180,90,.28)}
+  .dock.open{width:min(94vw,660px);height:72px;background:rgba(8,8,8,.82)}
+  .dock .lbl{position:absolute;inset:0;width:100%;background:none;border:0;color:#fff;font-family:Inter,system-ui,sans-serif;font-weight:300;font-size:.74rem;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;cursor:pointer;transition:opacity .4s}
+  .dock.open .lbl{opacity:0;pointer-events:none}
+  .dock .in{position:absolute;inset:0;display:flex;align-items:center;gap:18px;padding:0 12px 0 28px;opacity:0;pointer-events:none;transition:opacity .5s}
+  .dock.open .in{opacity:1;pointer-events:auto;transition-delay:.4s}
+  .dock .f{background:none;border:0;border-bottom:1px solid transparent;color:#fff;font-family:Inter,system-ui,sans-serif;font-weight:300;font-size:.92rem;padding:8px 0;outline:none;min-width:0;transition:border-color .3s}
+  .dock .f::placeholder{color:#777}
+  .dock .f:focus{border-bottom-color:#e8b45a}
+  .dock .sep{width:1px;height:26px;background:rgba(255,255,255,.14);flex:none}
+  .dock .n{flex:0 0 22%}.dock .p{flex:0 0 27%}.dock .m{flex:1}
+  .dock .send{width:48px;height:48px;border-radius:50%;border:0;background:#e8b45a;color:#000;display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .3s,opacity .3s}
+  .dock .send:hover{transform:scale(1.08)}.dock .send[disabled]{opacity:.5;cursor:wait}
+  .dock .send svg{width:18px;height:18px}
+  .dock .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .bad{animation:shake .4s;border-bottom-color:#c0504d!important}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .toast{position:fixed;left:50%;bottom:calc(112px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:7;font-family:Inter,system-ui,sans-serif;font-weight:300;
+    font-size:.72rem;letter-spacing:.26em;text-indent:.26em;text-transform:uppercase;color:#f3e3c0;background:rgba(8,8,8,.7);border:1px solid rgba(232,180,90,.35);
+    padding:14px 24px;border-radius:999px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .6s,transform .7s cubic-bezier(.77,0,.18,1);text-align:center;max-width:92vw}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast.err{color:#f0b3b0;border-color:rgba(192,80,77,.5)}
+  main{padding-bottom:calc(14vh + 36px)}
 </style>
 </head>
 <body>
@@ -66,6 +101,47 @@
   <div class="rule"><span></span><b></b><span></span></div>
 </main>
 
+
+<div class="toast" id="toast" role="status"></div>
+<div class="dock" id="dock">
+  <button class="lbl" type="button">Say hello</button>
+  <form class="in" id="cf" novalidate autocomplete="on">
+    <input class="f n" name="name" placeholder="Name" autocomplete="name" aria-label="Name">
+    <span class="sep"></span>
+    <input class="f p" name="phone" placeholder="Phone" inputmode="tel" autocomplete="tel" aria-label="Phone">
+    <span class="sep"></span>
+    <input class="f m" name="message" placeholder="Message" aria-label="Message">
+    <input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+</div>
+<script>
+(function(){
+  var HOOK="https://hook.eu1.make.com/6ktupj73mcoyexl5oytcwaq5s1rl4l9o";
+  var dock=document.getElementById('dock'),form=document.getElementById('cf'),toast=document.getElementById('toast'),tm;
+  function say(t,err){toast.textContent=t;toast.classList.toggle('err',!!err);toast.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){toast.classList.remove('show')},4500)}
+  dock.querySelector('.lbl').onclick=function(){dock.classList.add('open');setTimeout(function(){form.name.focus()},750)};
+  document.addEventListener('click',function(e){if(!dock.contains(e.target))dock.classList.remove('open')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')dock.classList.remove('open')});
+  function flag(el){el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad')}
+  form.onsubmit=function(e){
+    e.preventDefault();
+    if(form.hp.value)return;
+    var n=form.name.value.trim(),p=form.phone.value.trim(),m=form.message.value.trim(),bad=false;
+    if(n.length<2){flag(form.name);bad=true}
+    if(!/^[+\d][\d\s-]{8,14}$/.test(p)){flag(form.phone);bad=true}
+    if(m.length<2){flag(form.message);bad=true}
+    if(bad)return;
+    var btn=form.querySelector('.send');btn.disabled=true;
+    var body=new URLSearchParams({name:n,phone:p,message:m,page:location.href});
+    fetch(HOOK,{method:'POST',mode:'no-cors',body:body}).then(function(){
+      dock.classList.remove('open');form.reset();say('Thank you \u2014 we\u2019ll contact you soon');
+    }).catch(function(){
+      say('Could not send. Please try again in a moment.',true);
+    }).then(function(){btn.disabled=false});
+  };
+})();
+</script>
 <script>
   var v=document.getElementById('bg');
   function show(){v.classList.add('ready')}
