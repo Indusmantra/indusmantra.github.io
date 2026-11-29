@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Indus Mantra</title>
 <meta name="description" content="Indus Mantra">
+<link rel="preload" as="image" href="bg.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Inter:wght@300&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%;height:100dvh;background:#000;color:#fff;overflow:hidden}
+  html,body{height:100%;height:100dvh;background:#000 url(bg.jpg) 50% 50%/cover no-repeat;color:#fff;overflow:hidden}
   body{font-family:"Cormorant Garamond",Georgia,serif}
 
   /* put bg.mp4 (and optionally bg.jpg as a still fallback) next to this file */
-  video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity 2.5s ease}
+  video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity 1.2s ease}
   video.ready{opacity:1}
 
   .shade{position:fixed;inset:0;z-index:1;pointer-events:none;
@@ -38,6 +39,7 @@
   .tl{top:28px;left:32px}.tr{top:28px;right:32px}.bl{bottom:28px;left:32px}.br{bottom:28px;right:32px}
   @media (max-width:600px){
     video{object-position:56% center}
+    html,body{background-position:56% 50%}
     .tr,.bl{display:none}
     .corner{font-size:.55rem;letter-spacing:.28em}
     .tl{top:calc(22px + env(safe-area-inset-top));left:22px}
