@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#EEEFF2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter+Tight:wght@400;500;600&family=Mukta:wght@400;500;600&family=Rozha+One&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/assets/drjaydeepkumarsharma/neuro.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/drjaydeepkumarsharma/brain.webp" fetchpriority="high">
 <style>/* Indus Mantra base kit: invisible plumbing shared by every bespoke page. No visual design here. */
 [data-l]{display:none}
 html[lang=hi] [data-l=hi],html[lang=en] [data-l=en]{display:revert}
@@ -67,9 +67,9 @@ nav .w{display:flex;justify-content:space-between;align-items:center;height:70px
 .hero{position:relative;z-index:30;overflow:hidden;isolation:isolate;--p:0;padding:70px 0 0;background:radial-gradient(70% 60% at 72% 42%,#F7F7F9 0,var(--bg) 70%)}
 .hgrid{display:grid;align-items:center}
 @media(min-width:980px){.hero{min-height:min(100vh,940px);display:flex;flex-direction:column;justify-content:center;padding-bottom:40px}.hgrid{grid-template-columns:1.02fr .98fr;gap:20px}}
-.stage{position:relative;width:min(100%,640px);margin:4px auto 0;aspect-ratio:1/1.12}
-.portrait{position:absolute;left:0;bottom:0;width:62%;z-index:3}
-@media(min-width:980px){.portrait{width:54%}}
+.stage{position:relative;width:min(100%,640px);margin:4px auto 0;aspect-ratio:1/1.56}
+.portrait{position:absolute;left:19%;bottom:0;width:62%;z-index:3}
+@media(min-width:980px){.portrait{width:54%;left:23%}}
 .arch{position:relative;aspect-ratio:4/5}
 .arch::before{content:"";position:absolute;inset:-12px -12px 10% -12px;border-radius:999px 999px 0 0;border:1px solid var(--coral);border-bottom:0;opacity:.7}
 .arch img{position:relative;width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:999px 999px 8px 8px;box-shadow:0 50px 80px -40px rgba(14,26,46,.75),0 0 0 6px rgba(255,255,255,.75);filter:saturate(.95) contrast(1.04)}
@@ -81,19 +81,19 @@ nav .w{display:flex;justify-content:space-between;align-items:center;height:70px
 .plaque b [data-l=hi]{font-family:"Mukta",sans-serif;font-weight:500}
 .plaque b span{display:inline;margin:0;font-size:inherit;letter-spacing:inherit;text-transform:none;color:inherit}
 :lang(hi) .plaque>span{letter-spacing:.02em;text-transform:none;font-size:.84rem}
-@media(min-width:980px){.stage{order:2;width:100%;margin:0;max-width:640px;justify-self:end}}
-.brain{position:absolute;right:-6%;top:0;width:80%;aspect-ratio:1;-webkit-mask:radial-gradient(closest-side,#000 64%,transparent 100%);mask:radial-gradient(closest-side,#000 64%,transparent 100%);animation:float 9s ease-in-out infinite;will-change:transform}
-.brain img{width:100%;height:100%;object-fit:cover;filter:saturate(calc(1.05 - var(--p)*.35)) contrast(1.03)}
+@media(min-width:980px){.stage{order:2;width:100%;margin:0;max-width:580px;justify-self:end;aspect-ratio:1/1.28}}
+.brain{position:absolute;left:10%;top:0;width:80%;aspect-ratio:1200/869;animation:float 9s ease-in-out infinite;will-change:transform}
+.brain img{width:100%;height:100%;object-fit:contain}
 @keyframes float{0%,100%{transform:translateY(-6px) rotate(-.4deg)}50%{transform:translateY(8px) rotate(.4deg)}}
-.eeg{position:absolute;left:-30%;right:-30%;top:44%;height:20%;pointer-events:none;z-index:2}
-@media(min-width:980px){.eeg{left:-6%;right:-14%}}
+.eeg{position:absolute;left:-30%;right:-30%;top:34.5%;height:9%;pointer-events:none;z-index:2}
+@media(min-width:980px){.brain{left:19%;width:62%}.eeg{left:-10%;right:-14%;top:33%;height:7%}.tag{top:38%}}
 .eeg svg{width:100%;height:100%;overflow:visible}
 .eeg .wv{transform-box:view-box;transform-origin:50% 50%;transform:scaleY(calc(1 - var(--p)*.93))}
 .eeg .storm{stroke:var(--coral);opacity:calc(1 - var(--p)*.9)}
 .eeg .calm{stroke:var(--ink2);opacity:calc(.15 + var(--p)*.85)}
 .eeg .run{stroke:#fff;stroke-dasharray:90 2400;animation:run 3.4s linear infinite;filter:drop-shadow(0 0 4px rgba(226,81,59,.9));opacity:.95}
 @keyframes run{from{stroke-dashoffset:2490}to{stroke-dashoffset:0}}
-.tag{position:absolute;z-index:3;right:2%;top:68%;display:grid;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.tag{position:absolute;z-index:3;right:0;top:45%;display:grid;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 :lang(hi) .tag{letter-spacing:.02em;font-size:.86rem;text-transform:none}
 .tag span{grid-area:1/1;display:flex;align-items:center;gap:.5rem;white-space:nowrap}
 .tag span::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
@@ -280,7 +280,7 @@ details p{margin-top:10px;color:var(--mute)}
 
   <div class="w hgrid">
     <div class="stage">
-      <div class="brain" aria-hidden="true"><img src="/assets/drjaydeepkumarsharma/neuro.webp" alt="" width="724" height="724" fetchpriority="high"></div>
+      <div class="brain" aria-hidden="true"><img src="/assets/drjaydeepkumarsharma/brain.webp" alt="" width="1200" height="869"></div>
       <div class="eeg" aria-hidden="true"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><g class="wv"><path class="storm" id="wv1" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path class="calm" id="wv2" fill="none" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path class="run" id="wv3" fill="none" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></g></svg></div>
       <div class="tag" aria-hidden="true"><span class="a"><span data-l="hi">बेचैनी</span><span data-l="en">Noise</span></span><span class="b"><span data-l="hi">सुकून</span><span data-l="en">Calm</span></span></div>
       <figure class="portrait"><div class="arch"><img src="/assets/drjaydeepkumarsharma/photo.webp" alt="Dr Jaydeep Kumar Sharma" width="640" height="800" fetchpriority="high"></div>
