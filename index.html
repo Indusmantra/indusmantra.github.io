@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Indus Mantra</title>
 <meta name="description" content="Indus Mantra">
-<link rel="preload" as="image" href="bg.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="bg-m.jpg" media="(max-width:700px)" fetchpriority="high">
+<link rel="preload" as="image" href="bg.jpg" media="(min-width:701px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Inter:wght@300&display=swap" rel="stylesheet">
@@ -38,8 +39,7 @@
     text-transform:uppercase;color:rgba(255,255,255,.32)}
   .tl{top:28px;left:32px}.tr{top:28px;right:32px}.bl{bottom:28px;left:32px}.br{bottom:28px;right:32px}
   @media (max-width:600px){
-    video{object-position:56% center}
-    html,body{background-position:56% 50%}
+    html,body{background-image:url(bg-m.jpg)}
     .tr,.bl{display:none}
     .corner{font-size:.55rem;letter-spacing:.28em}
     .tl{top:calc(22px + env(safe-area-inset-top));left:22px}
@@ -100,6 +100,7 @@
 </head>
 <body>
 <video id="bg" autoplay muted loop playsinline preload="auto" poster="bg.jpg">
+  <source src="bg-m.mp4" type="video/mp4" media="(max-width:700px)">
   <source src="bg.mp4" type="video/mp4">
 </video>
 <div class="shade"></div>
