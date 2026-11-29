@@ -257,6 +257,41 @@ summary::after{content:"+";color:var(--coral);font-family:var(--fd);font-size:1.
 details[open] summary::after{content:"–"}
 details p{margin-top:10px;color:var(--mute)}
 
+
+/* film: cinematic stock imagery (illustrative) */
+.film{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#0B1424}
+.film>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.film::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.film h2{color:#fff}.film h2 em{color:var(--coral2)}
+.film .eyebrow{color:#C9D3E6}
+.film .btn.g{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.opener{padding:150px 0 64px;min-height:min(92vh,780px);display:flex;align-items:flex-end}
+.opener>.w{position:relative}
+.opener .bg{object-position:38% 28%}
+.opener::after{background:linear-gradient(180deg,rgba(11,20,36,.2) 0%,rgba(11,20,36,.55) 42%,rgba(11,20,36,.96) 82%)}
+.opener .plain{border-color:rgba(255,255,255,.2)}
+.opener .plain .big{color:var(--coral2)}
+.opener .plain p{color:#D3DAE6}
+.opener .plain p b{color:#fff}
+@media(min-width:860px){.opener{align-items:center;padding:110px 0;min-height:640px}.opener .plain{max-width:640px;margin-left:auto}.opener .bg{width:56%;right:auto;object-position:50% 30%}
+.opener::after{background:linear-gradient(90deg,rgba(11,20,36,0) 0,rgba(11,20,36,.15) 30%,rgba(11,20,36,.85) 50%,#0B1424 57%),linear-gradient(0deg,rgba(11,20,36,.5),transparent 30%)}}
+.still{position:relative;margin:0 0 40px;border-radius:4px;overflow:hidden;aspect-ratio:4/3.4;background:#0B1424}
+.still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.still::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,20,36,.94) 0,rgba(11,20,36,.45) 48%,transparent 75%)}
+.still figcaption{position:absolute;z-index:1;left:22px;right:22px;bottom:20px;font-family:var(--fd);font-style:italic;font-size:clamp(1.35rem,3.6vw,2.2rem);line-height:1.2;color:#fff;max-width:26ch}
+:lang(hi) .still figcaption{font-family:"Mukta",sans-serif;font-style:normal;font-weight:500;line-height:1.4}
+@media(min-width:860px){.still{aspect-ratio:21/8}.still img{object-position:50% 28%}.still::after{background:linear-gradient(90deg,rgba(11,20,36,.92) 0,rgba(11,20,36,.5) 38%,transparent 65%)}.still figcaption{left:44px;bottom:auto;top:50%;transform:translateY(-50%)}}
+.band>.bandbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:0;filter:grayscale(1) contrast(1.05);opacity:.6}
+.band::before{z-index:1;background:linear-gradient(180deg,rgba(14,26,46,.62),rgba(14,26,46,.88) 30%,rgba(14,26,46,.96)),radial-gradient(50% 60% at 85% 10%,rgba(226,81,59,.22),transparent 70%)!important}
+.band>.w{z-index:2}
+@media(min-width:860px){.band::before{background:linear-gradient(90deg,rgba(14,26,46,.95) 0,rgba(14,26,46,.82) 55%,rgba(14,26,46,.6)),linear-gradient(0deg,rgba(14,26,46,.92) 0,transparent 60%),radial-gradient(50% 60% at 85% 10%,rgba(226,81,59,.2),transparent 70%)!important}}
+.closer{padding:150px 0 70px;min-height:min(88vh,760px);display:flex;align-items:flex-end}
+.closer .bg{object-position:50% 62%}
+.closer::after{background:linear-gradient(180deg,rgba(11,20,36,.15) 0,rgba(11,20,36,.5) 45%,rgba(11,20,36,.96) 85%)}
+.closer .lead{color:#D3DAE6;margin:1rem 0 1.8rem}
+.closer h2{max-width:16ch}
+@media(min-width:860px){.closer{align-items:center;padding:120px 0}.closer .bg{object-position:50% 58%}.closer::after{background:linear-gradient(90deg,rgba(11,20,36,.94) 0,rgba(11,20,36,.6) 42%,rgba(11,20,36,.1) 75%),linear-gradient(0deg,rgba(11,20,36,.5),transparent 40%)}}
+
 .foot{background:var(--ink);color:#AEBAD0;padding:48px 0 120px;font-size:.88rem}
 .foot .w{display:grid;gap:14px}
 .foot b{color:#fff;font-family:var(--fd);font-weight:400;font-size:1.4rem}
@@ -307,7 +342,7 @@ details p{margin-top:10px;color:var(--mute)}
   <div class="scrollhint" aria-hidden="true"><i></i><span data-l="hi">स्क्रॉल करें, सुकून देखें</span><span data-l="en">Scroll to calm the signal</span></div>
 </section>
 
-<section style="padding-top:40px;padding-bottom:30px"><div class="w">
+<section class="film opener"><img class="bg" src="/assets/drjaydeepkumarsharma/calm.webp" alt="" width="1400" height="1750" loading="lazy"><div class="w">
   <div class="plain reveal">
     <span class="big"><span data-l="hi">आसान शब्दों में</span><span data-l="en">In plain words</span></span>
     <p><span data-l="hi"><b>न्यूरोलॉजिस्ट यानी दिमाग़, रीढ़ और नसों के डॉक्टर।</b> बार-बार सिरदर्द या माइग्रेन, दौरे पड़ना, लकवे के बाद की देखभाल, हाथ-पैरों तक जाता दर्द, सुन्नपन या हाथ काँपना, तो यही सही डॉक्टर हैं। इलाज ज़्यादातर दवाओं और जाँच से होता है, ऑपरेशन से नहीं।</span><span data-l="en"><b>A neurologist is a doctor for the brain, spine and nerves.</b> Headaches or migraines that keep coming back, seizures, care after a stroke, pain that runs into your arms or legs, numbness, or a tremor: this is the right doctor. Treatment is mostly with medicines and tests, not surgery.</span></p>
@@ -317,6 +352,7 @@ details p{margin-top:10px;color:var(--mute)}
 <section id="symptoms" style="padding-top:60px"><div class="w">
   <div class="sh reveal"><span class="eyebrow"><i></i><span data-l="hi">कब दिखाएँ</span><span data-l="en">What brings you in</span></span>
     <h2><span data-l="hi">शोर को <em>शांत</em> करना ही इलाज है</span><span data-l="en">Turning the noise <em>into calm</em></span></h2></div>
+  <figure class="still reveal"><img src="/assets/drjaydeepkumarsharma/temples.webp" alt="" width="1400" height="1750" loading="lazy"><figcaption><span data-l="hi">जब दर्द बार-बार लौटे, तो उसका कारण जानना ज़रूरी है।</span><span data-l="en">When the pain keeps coming back, it is time to find the cause.</span></figcaption></figure>
   <div class="rows">
     <div class="row reveal"><span class="n">01</span><h3><span data-l="hi">माइग्रेन और सिरदर्द</span><span data-l="en">Migraine &amp; headache</span></h3><p><span data-l="hi">बार-बार लौटने वाला सिरदर्द, आधे सिर में धड़कता दर्द, जी मिचलाना या रोशनी से परेशानी।</span><span data-l="en">Headaches that keep coming back, one-sided throbbing pain, nausea, or light that hurts.</span></p><svg viewBox="0 0 150 34" aria-hidden="true"><path class="s1" d="M2 17h28l6-12 7 24 6-18 5 6h22l5-10 6 20 5-10h58"/><path class="s2" d="M2 17h146"/></svg></div>
     <div class="row reveal"><span class="n">02</span><h3><span data-l="hi">दौरे और मिर्गी</span><span data-l="en">Seizures &amp; epilepsy</span></h3><p><span data-l="hi">झटके आना, अचानक बेहोशी या कुछ पल के लिए सुध खो देना।</span><span data-l="en">Fits, jerking, sudden blackouts or moments of blank staring.</span></p><svg viewBox="0 0 150 34" aria-hidden="true"><path class="s1" d="M2 17h18l4-14 4 28 4-26 4 24 4-22 4 20 4-16 4 12 4-8h94"/><path class="s2" d="M2 17h146"/></svg></div>
@@ -328,7 +364,7 @@ details p{margin-top:10px;color:var(--mute)}
   <div class="urgent reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3zM12 10v4M12 17h.01"/></svg><p><span data-l="hi"><b>अचानक चेहरा टेढ़ा होना, एक हाथ में कमज़ोरी या बोली लड़खड़ाना?</b> यह लकवे की इमरजेंसी हो सकती है। इंतज़ार न करें, तुरंत नज़दीकी अस्पताल जाएँ या 108 पर कॉल करें।</span><span data-l="en"><b>Sudden face droop, weakness in one arm, or slurred speech?</b> This can be a stroke emergency. Don't wait: go to the nearest hospital or call 108.</span></p></div>
 </div></section>
 
-<section class="band" id="seizure"><div class="w">
+<section class="band" id="seizure"><img class="bandbg" src="/assets/drjaydeepkumarsharma/hands.webp" alt="" width="1400" height="954" loading="lazy"><div class="w">
   <div class="sh reveal"><span class="eyebrow"><i></i><span data-l="hi">डॉक्टर की सलाह</span><span data-l="en">Doctor's advice</span></span>
     <h2><span data-l="hi">दौरा पड़े तो <em>क्या करें</em></span><span data-l="en">If someone has a seizure, <em>do this</em></span></h2>
     <p class="lead"><span data-l="hi">दौरा देखकर घबराहट होती है। सही प्राथमिक उपचार मरीज़ को चोट से बचाता है।</span><span data-l="en">A seizure is frightening to watch. The right first aid keeps the person safe from injury.</span></p>
@@ -413,8 +449,17 @@ details p{margin-top:10px;color:var(--mute)}
   <details><summary><span data-l="hi">पहली बार आते समय क्या लाएँ?</span><span data-l="en">What should I bring?</span></summary><p><span data-l="hi">पुराने पर्चे, MRI या CT की रिपोर्ट और फ़िल्म, और जो दवाएँ आप ले रहे हैं उनकी सूची।</span><span data-l="en">Old prescriptions, any MRI or CT reports and films, and a list of the medicines you take.</span></p></details>
 </div></section>
 
+<section class="film closer"><img class="bg" src="/assets/drjaydeepkumarsharma/dusk.webp" alt="" width="2000" height="2664" loading="lazy"><div class="w">
+  <div class="reveal">
+    <span class="eyebrow"><i></i><span data-l="hi">ब्रेनवेल न्यूरोस्पाइन सेंटर, ग्वालियर</span><span data-l="en">Brainwell Neurospine Center, Gwalior</span></span>
+    <h2 style="margin-top:.9rem"><span data-l="hi">स्थिर क़दम, <em>सुकून भरे दिन</em></span><span data-l="en">Steady steps, <em>calmer days</em></span></h2>
+    <p class="lead"><span data-l="hi">सिरदर्द, दौरे, सुन्नपन या नसों का दर्द रोज़ की ज़िंदगी रोक रहा हो, तो डॉ. जयदीप कुमार शर्मा को दिखाएँ।</span><span data-l="en">If headaches, seizures, numbness or nerve pain are getting in the way of everyday life, see Dr Jaydeep Kumar Sharma.</span></p>
+    <div class="ctas"><a class="btn c" href="https://wa.me/919549409890?text=Namaste%20Doctor%2C%20I%20want%20to%20book%20an%20appointment." rel="noopener"><span data-l="hi">व्हाट्सऐप पर अपॉइंटमेंट</span><span data-l="en">Book on WhatsApp</span></a><a class="btn g" href="tel:+919826420929"><span data-l="hi">कॉल · 98264 20929</span><span data-l="en">Call · 98264 20929</span></a></div>
+  </div>
+</div></section>
+
 <footer class="foot"><div class="w">
-  <div><b><span data-l="hi">डॉ. जयदीप कुमार शर्मा</span><span data-l="en">Dr Jaydeep Kumar Sharma</span></b><br><span data-l="hi">कंसल्टेंट न्यूरोलॉजिस्ट · ब्रेनवेल न्यूरोस्पाइन सेंटर · ग्वालियर · <a href="https://www.instagram.com/drjaydeepkumarsharma/" rel="noopener">इंस्टाग्राम</a></span><span data-l="en">Consultant Neurologist · Brainwell Neurospine Center · Gwalior · <a href="https://www.instagram.com/drjaydeepkumarsharma/" rel="noopener">Instagram</a></span></div>
+  <div><b><span data-l="hi">डॉ. जयदीप कुमार शर्मा</span><span data-l="en">Dr Jaydeep Kumar Sharma</span></b><br><span data-l="hi">कंसल्टेंट न्यूरोलॉजिस्ट · ब्रेनवेल न्यूरोस्पाइन सेंटर · ग्वालियर · <a href="https://www.instagram.com/drjaydeepkumarsharma/" rel="noopener">इंस्टाग्राम</a> · चित्र प्रतीकात्मक हैं</span><span data-l="en">Consultant Neurologist · Brainwell Neurospine Center · Gwalior · <a href="https://www.instagram.com/drjaydeepkumarsharma/" rel="noopener">Instagram</a> · Photos are illustrative</span></div>
   <div><span data-l="hi">वेबसाइट: <a href="https://indusmantra.com" rel="noopener">इंडस मंत्रा</a> · 7803018483</span><span data-l="en">Website by <a href="https://indusmantra.com" rel="noopener">Indus Mantra</a> · 7803018483</span></div>
 </div></footer>
 
