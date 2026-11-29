@@ -90,9 +90,13 @@
     .dock .send{grid-column:2;grid-row:3;align-self:end;margin:0}
     .dock .f{font-size:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);width:100%}
     .dock .f:focus{border-bottom-color:#e8b45a}
+    .br{left:0;right:0;text-align:center;bottom:calc(9px + env(safe-area-inset-bottom));font-size:.5rem;letter-spacing:.24em}
     .toast{bottom:calc(98px + env(safe-area-inset-bottom) + var(--kb,0px));font-size:.6rem;letter-spacing:.14em;text-indent:.14em;white-space:nowrap;padding:13px 18px}
     main{padding-bottom:calc(16vh + 40px + env(safe-area-inset-bottom))}
   }
+
+  .corner a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;transition:color .3s,border-color .3s}
+  .corner a:hover{color:#e8b45a;border-bottom-color:rgba(232,180,90,.5)}
 </style>
 </head>
 <body>
@@ -105,7 +109,7 @@
 <div class="corner tl">IM — 001</div>
 <div class="corner tr">26.2183° N · 78.1828° E</div>
 <div class="corner bl">Gwalior · India</div>
-<div class="corner br">MMXXVI</div>
+<div class="corner br"><a href="https://indusmantra.com" target="_blank" rel="noopener">Website made by Indus Mantra</a></div>
 
 <main>
   <h1>Indus Mantra</h1>
