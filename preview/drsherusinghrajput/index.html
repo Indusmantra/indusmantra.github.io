@@ -10,6 +10,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/drsherusinghrajput/lungs.webp" fetchpriority="high">
+<style>/* Indus Mantra base kit: invisible plumbing shared by every bespoke page. No visual design here. */
+[data-l]{display:none}
+html[lang=hi] [data-l=hi],html[lang=en] [data-l=en]{display:revert}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.im-ribbon{font:500 .78rem/1.4 system-ui,sans-serif;text-align:center;padding:.45rem 16px}
+</style>
 <style>
 @property --r{syntax:"<percentage>";inherits:false;initial-value:8%}
 :root{--bg:#03090B;--bg2:#071417;--bg3:#0A1D20;--teal:#3FE6B5;--teal-2:#1FB38A;--amber:#F6BE55;--amber-2:#E89A2B;--ink:#EAF7F2;--mute:#8FB3A8;--line:rgba(63,230,181,.16);--glass:rgba(10,29,32,.55);
@@ -20,8 +28,6 @@ body{background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.6
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 .w{width:min(1240px,100% - 32px);margin-inline:auto}
-[data-l]{display:none}
-html[lang=hi] [data-l=hi],html[lang=en] [data-l=en]{display:revert}
 h2{font-weight:400;font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.08;letter-spacing:-.01em}
 :lang(hi) h2,:lang(hi) h3{font-family:var(--fh);font-weight:400}
 :lang(en) h2,:lang(en) h3{font-family:var(--fs);font-weight:400}
@@ -194,16 +200,13 @@ details p{margin-top:10px;color:var(--mute)}
 .dock .btn{padding:.8rem .5rem;font-size:.92rem}
 @media(min-width:760px){.dock{display:none}}
 
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.reveal.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
-<div class="ribbon">Private preview designed for <b>Dr Sheru Singh Rajput</b> by Indus Mantra · not public or searchable</div>
+<div class="im-ribbon ribbon">Private preview designed for <b>Dr Sheru Singh Rajput</b> by Indus Mantra · not public or searchable</div>
 
 <section class="hero" id="top" style="padding:0">
-  <nav id="nav"><div class="w">
+  <nav id="nav" data-stick="#top"><div class="w">
     <a class="brand" href="#top"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#F6BE55" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8M12 11c-1 1.5-3 2-4.5 4.5S6 21 7.5 21 11 19 11 16v-3M12 11c1 1.5 3 2 4.5 4.5S18 21 16.5 21 13 19 13 16v-3"/></svg></span>
       <span><b><span data-l="hi">डॉ. शेरू सिंह राजपूत</span><span data-l="en">Dr Sheru Singh Rajput</span></b><small>Lung &amp; Chest · Gwalior</small></span></a>
     <div class="navr"><div class="lang" role="group" aria-label="Language"><button type="button" data-set="hi" aria-pressed="true">हिं</button><button type="button" data-set="en" aria-pressed="false">EN</button></div><a class="navcall" href="tel:+919981575690">99815 75690</a></div>
@@ -312,12 +315,7 @@ details p{margin-top:10px;color:var(--mute)}
     </div>
   </div>
   <div class="qs">
-    <figure class="q reveal"><span class="mk">“</span><p>An excellent doctor with great knowledge, a caring attitude, and a patient-friendly approach. Highly recommended for the quality of treatment and professional behavior.</p><footer><i>U</i><span><b>Umesh Sharma</b><small>Google · Oct 2026</small></span></footer></figure>
-    <figure class="q reveal"><span class="mk">“</span><p>Best doctor in gwalior. Very polite n humble.Gives the best treatment for your problems.</p><footer><i>N</i><span><b>Nrj Jais</b><small>Google · Oct 2026</small></span></footer></figure>
-    <figure class="q reveal"><span class="mk">“</span><p>I was very troubled by allergies and consulted several doctors, but nothing worked. Then I met with Dr. Rajput and received treatment. Now I am completely fine.</p><footer><i>A</i><span><b>Anshul Jha</b><small>Google · Jan 2026</small></span></footer></figure>
-    <figure class="q reveal"><span class="mk">“</span><p>Dr solved my 4 year allergi dease dr behavior very support fully and staff very friendly</p><footer><i>S</i><span><b>Shiva Gosmi</b><small>Google · Sep 2026</small></span></footer></figure>
-    <figure class="q reveal"><span class="mk">“</span><p>Excellent treatment of allergy in Gwalior , specialist in chest..calm and listens to the problems very patiently.</p><footer><i>D</i><span><b>Deepa Srivastava</b><small>Google · Nov 2024</small></span></footer></figure>
-    <figure class="q reveal"><span class="mk">“</span><p>Best doctor in gwalior. He helped me in my asthma. He is very friendly … and nice person.</p><footer><i>S</i><span><b>Sachin Bansal</b><small>Google · Nov 2025</small></span></footer></figure>
+    <figure class="q reveal"><span class="mk">“</span><p>An excellent doctor with great knowledge, a caring attitude, and a patient-friendly approach. Highly recommended for the quality of treatment and professional behavior.</p><footer><i>U</i><span><b>Umesh Sharma</b><small>Google · Oct 2026</small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p>Best doctor in gwalior. Very polite n humble.Gives the best treatment for your problems.</p><footer><i>N</i><span><b>Nrj Jais</b><small>Google · Oct 2026</small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p>I was very troubled by allergies and consulted several doctors, but nothing worked. Then I met with Dr. Rajput and received treatment. Now I am completely fine.</p><footer><i>A</i><span><b>Anshul Jha</b><small>Google · Jan 2026</small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p>Dr solved my 4 year allergi dease dr behavior very support fully and staff very friendly</p><footer><i>S</i><span><b>Shiva Gosmi</b><small>Google · Sep 2026</small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p>Excellent treatment of allergy in Gwalior , specialist in chest..calm and listens to the problems very patiently.</p><footer><i>D</i><span><b>Deepa Srivastava</b><small>Google · Nov 2024</small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p>Best doctor in gwalior. He helped me in my asthma. He is very friendly … and nice person.</p><footer><i>S</i><span><b>Sachin Bansal</b><small>Google · Nov 2025</small></span></footer></figure>
   </div>
   <p class="note"><span data-l="hi">रिव्यू Google Maps से, जैसे लिखे गए वैसे ही।</span><span data-l="en">Reviews quoted word for word from Google Maps.</span> <a href="https://www.google.com/maps/place/?q=place_id:ChIJCxQ_a17GdjkRSX9S0VNPaxw" rel="noopener"><span data-l="hi">सभी रिव्यू पढ़ें →</span><span data-l="en">Read all reviews →</span></a></p>
 </div></section>
@@ -328,22 +326,14 @@ details p{margin-top:10px;color:var(--mute)}
   <div class="vgrid">
     <div class="panel reveal">
       <h3><span data-l="hi">क्लिनिक का समय</span><span data-l="en">Clinic hours</span></h3>
-      <ul class="hours" id="hours">
-        <li data-d="1"><span><span data-l="hi">सोमवार</span><span data-l="en">Monday</span></span><span>2:00–4:00 PM · 6:00–8:30 PM</span></li>
-        <li data-d="2"><span><span data-l="hi">मंगलवार</span><span data-l="en">Tuesday</span></span><span>2:00–4:00 PM · 6:00–8:30 PM</span></li>
-        <li data-d="3"><span><span data-l="hi">बुधवार</span><span data-l="en">Wednesday</span></span><span>2:00–4:00 PM · 6:00–8:30 PM</span></li>
-        <li data-d="4"><span><span data-l="hi">गुरुवार</span><span data-l="en">Thursday</span></span><span>2:00–4:00 PM · 6:00–8:30 PM</span></li>
-        <li data-d="5"><span><span data-l="hi">शुक्रवार</span><span data-l="en">Friday</span></span><span>2:00–4:00 PM · 6:00–8:30 PM</span></li>
-        <li data-d="6"><span><span data-l="hi">शनिवार</span><span data-l="en">Saturday</span></span><span>2:00–4:00 PM · 6:00–8:30 PM</span></li>
-        <li data-d="0"><span><span data-l="hi">रविवार</span><span data-l="en">Sunday</span></span><span>9:30 AM–2:00 PM</span></li>
-      </ul>
+      <ul class="hours" data-hours><li data-d="1"><span><span data-l="hi">सोमवार</span><span data-l="en">Monday</span></span><span>2:00–4:00 PM · 6:00–8:30 PM</span></li><li data-d="2"><span><span data-l="hi">मंगलवार</span><span data-l="en">Tuesday</span></span><span>2:00–4:00 PM · 6:00–8:30 PM</span></li><li data-d="3"><span><span data-l="hi">बुधवार</span><span data-l="en">Wednesday</span></span><span>2:00–4:00 PM · 6:00–8:30 PM</span></li><li data-d="4"><span><span data-l="hi">गुरुवार</span><span data-l="en">Thursday</span></span><span>2:00–4:00 PM · 6:00–8:30 PM</span></li><li data-d="5"><span><span data-l="hi">शुक्रवार</span><span data-l="en">Friday</span></span><span>2:00–4:00 PM · 6:00–8:30 PM</span></li><li data-d="6"><span><span data-l="hi">शनिवार</span><span data-l="en">Saturday</span></span><span>2:00–4:00 PM · 6:00–8:30 PM</span></li><li data-d="0"><span><span data-l="hi">रविवार</span><span data-l="en">Sunday</span></span><span>9:30 AM–2:00 PM</span></li></ul>
       <div class="phones">
         <a class="btn p" href="https://wa.me/919981575690?text=Namaste%20Doctor%2C%20I%20want%20to%20book%20an%20appointment." rel="noopener">WhatsApp · 99815 75690</a>
         <a class="btn g" href="tel:+916388902259"><span data-l="hi">दूसरा नंबर · 63889 02259</span><span data-l="en">Also call · 63889 02259</span></a>
       </div>
     </div>
     <div class="panel reveal">
-      <button class="mapbtn" id="mapBtn" type="button" aria-label="Show map"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span><span data-l="hi">नक्शा देखें</span><span data-l="en">Tap to show map</span></span></button>
+      <button class="mapbtn" type="button" aria-label="Show map" data-map="https://www.google.com/maps?q=26.2353477,78.1518195&amp;z=16&amp;output=embed"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span><span data-l="hi">नक्शा देखें</span><span data-l="en">Tap to show map</span></span></button>
       <p class="addr"><span data-l="hi">आनंद नगर, सब्ज़ी मंडी के पास (SBI ATM के पास), डबल रोड, बहोड़ापुर, ग्वालियर (म.प्र.) 474012</span><span data-l="en">Anand Nagar, near Sabzi Mandi (near SBI ATM), Double Road, Bahodapur, Gwalior, MP 474012</span><br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=26.2353477,78.1518195" rel="noopener"><span data-l="hi">रास्ता देखें →</span><span data-l="en">Get directions →</span></a></p>
     </div>
   </div>
@@ -367,18 +357,24 @@ details p{margin-top:10px;color:var(--mute)}
   <a class="btn p" href="https://wa.me/919981575690?text=Namaste%20Doctor%2C%20I%20want%20to%20book%20an%20appointment." rel="noopener"><span data-l="hi">WhatsApp अपॉइंटमेंट</span><span data-l="en">Book on WhatsApp</span></a>
 </div>
 
-<script>
+<script>/* Indus Mantra base kit behaviours, driven by data attributes:
+   .lang button[data-set=hi|en]   language switch (remembered per visitor)
+   [data-hours] li[data-d=0-6]    today's row gets .today
+   button[data-map="embed url"]   map iframe loads on tap
+   .reveal                        gets .on when scrolled into view
+   [data-stick="#hero"]           gets .stuck once that element is scrolled past */
 (function(){
-  var root=document.documentElement,btns=document.querySelectorAll(".lang button");
+  var root=document.documentElement,btns=document.querySelectorAll(".lang button[data-set]");
   function set(l){root.lang=l;btns.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.set===l)});try{localStorage.setItem("lang",l)}catch(e){}}
   try{var s=localStorage.getItem("lang");if(s==="en"||s==="hi")set(s)}catch(e){}
   btns.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.set)})});
-  var t=document.querySelector('#hours li[data-d="'+new Date().getDay()+'"]');if(t)t.classList.add("today");
-  var m=document.getElementById("mapBtn");m.addEventListener("click",function(){m.innerHTML='<iframe title="Clinic map" loading="lazy" src="https://www.google.com/maps?q=26.2353477,78.1518195&z=16&output=embed"></iframe>'},{once:true});
-  var nav=document.getElementById("nav"),hero=document.getElementById("top");
-  addEventListener("scroll",function(){nav.classList.toggle("stuck",scrollY>hero.offsetHeight-80)},{passive:true});
+  document.querySelectorAll('[data-hours] li[data-d="'+new Date().getDay()+'"]').forEach(function(li){li.classList.add("today")});
+  document.querySelectorAll("button[data-map]").forEach(function(m){m.addEventListener("click",function(){m.innerHTML='<iframe title="Map" loading="lazy" src="'+m.dataset.map+'"></iframe>'},{once:true})});
+  document.querySelectorAll("[data-stick]").forEach(function(n){var t=document.querySelector(n.dataset.stick);if(!t)return;
+    addEventListener("scroll",function(){n.classList.toggle("stuck",scrollY>t.offsetHeight-80)},{passive:true})});
   var els=document.querySelectorAll(".reveal");
-  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});els.forEach(function(e){io.observe(e)})}else els.forEach(function(e){e.classList.add("on")});
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});els.forEach(function(e){io.observe(e)})}
+  else els.forEach(function(e){e.classList.add("on")});
 })();
 </script>
 </body>
