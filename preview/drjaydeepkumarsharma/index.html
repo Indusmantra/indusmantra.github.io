@@ -50,9 +50,12 @@ nav .w{display:flex;justify-content:space-between;align-items:center;height:70px
 .brand{display:flex;align-items:center;gap:.75rem;min-width:0;min-height:44px}
 .mark{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
 .mark svg{width:24px;height:12px}
-.brand b{display:block;font-family:var(--fd);font-weight:500;font-size:1.02rem;line-height:1.15;white-space:nowrap}
+.brand>span:last-child{min-width:0}
+.brand b{display:block;overflow:hidden;text-overflow:ellipsis;font-family:var(--fd);font-weight:500;font-size:1.02rem;line-height:1.15;white-space:nowrap}
 :lang(hi) .brand b{font-family:"Mukta",sans-serif;font-weight:600}
 .brand small{display:block;font-size:.66rem;color:var(--mute);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+@media(max-width:400px){:lang(en) .brand b{white-space:normal;font-size:.92rem;line-height:1.1}:lang(en) .brand small{display:none}.lang button{min-width:40px;padding:0 .55rem}}
+:lang(hi) .brand small{letter-spacing:0;text-transform:none;font-size:.76rem}
 .navr{display:flex;gap:10px;align-items:center;flex:none}
 .lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:rgba(255,255,255,.5)}
 .lang button{border:0;background:none;color:var(--mute);font:600 .8rem var(--fb);min-width:44px;min-height:40px;padding:0 .7rem;border-radius:99px;cursor:pointer}
@@ -64,12 +67,25 @@ nav .w{display:flex;justify-content:space-between;align-items:center;height:70px
 .hero{position:relative;z-index:30;overflow:hidden;isolation:isolate;--p:0;padding:70px 0 0;background:radial-gradient(70% 60% at 72% 42%,#F7F7F9 0,var(--bg) 70%)}
 .hgrid{display:grid;align-items:center}
 @media(min-width:980px){.hero{min-height:min(100vh,940px);display:flex;flex-direction:column;justify-content:center;padding-bottom:40px}.hgrid{grid-template-columns:1.02fr .98fr;gap:20px}}
-.stage{position:relative;width:min(100%,640px);margin:4px auto 0;aspect-ratio:1}
+.stage{position:relative;width:min(100%,640px);margin:4px auto 0;aspect-ratio:1/1.12}
+.portrait{position:absolute;left:0;bottom:0;width:62%;z-index:3}
+@media(min-width:980px){.portrait{width:54%}}
+.arch{position:relative;aspect-ratio:4/5}
+.arch::before{content:"";position:absolute;inset:-12px -12px 10% -12px;border-radius:999px 999px 0 0;border:1px solid var(--coral);border-bottom:0;opacity:.7}
+.arch img{position:relative;width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:999px 999px 8px 8px;box-shadow:0 50px 80px -40px rgba(14,26,46,.75),0 0 0 6px rgba(255,255,255,.75);filter:saturate(.95) contrast(1.04)}
+.plaque{position:relative;margin:-46px -7% 0;padding:14px 14px 13px;border-radius:6px;background:var(--ink);color:#fff;text-align:center;box-shadow:0 24px 40px -20px rgba(14,26,46,.8)}
+.plaque::before{content:"";position:absolute;left:50%;top:0;width:44px;height:2px;margin-left:-22px;background:var(--coral)}
+.plaque b{display:block;font-family:var(--fd);font-weight:500;font-size:clamp(.86rem,2.4vw,1.06rem);letter-spacing:.01em;line-height:1.4}
+.plaque b em{display:block;font-style:normal;white-space:nowrap}
+.plaque span{display:block;margin-top:3px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--coral2)}
+.plaque b [data-l=hi]{font-family:"Mukta",sans-serif;font-weight:500}
+.plaque b span{display:inline;margin:0;font-size:inherit;letter-spacing:inherit;text-transform:none;color:inherit}
+:lang(hi) .plaque>span{letter-spacing:.02em;text-transform:none;font-size:.84rem}
 @media(min-width:980px){.stage{order:2;width:100%;margin:0;max-width:640px;justify-self:end}}
-.brain{position:absolute;inset:0;-webkit-mask:radial-gradient(closest-side,#000 64%,transparent 100%);mask:radial-gradient(closest-side,#000 64%,transparent 100%);animation:float 9s ease-in-out infinite;will-change:transform}
+.brain{position:absolute;right:-6%;top:0;width:80%;aspect-ratio:1;-webkit-mask:radial-gradient(closest-side,#000 64%,transparent 100%);mask:radial-gradient(closest-side,#000 64%,transparent 100%);animation:float 9s ease-in-out infinite;will-change:transform}
 .brain img{width:100%;height:100%;object-fit:cover;filter:saturate(calc(1.05 - var(--p)*.35)) contrast(1.03)}
 @keyframes float{0%,100%{transform:translateY(-6px) rotate(-.4deg)}50%{transform:translateY(8px) rotate(.4deg)}}
-.eeg{position:absolute;left:-30%;right:-30%;top:64%;height:22%;pointer-events:none;z-index:2}
+.eeg{position:absolute;left:-30%;right:-30%;top:44%;height:20%;pointer-events:none;z-index:2}
 @media(min-width:980px){.eeg{left:-6%;right:-14%}}
 .eeg svg{width:100%;height:100%;overflow:visible}
 .eeg .wv{transform-box:view-box;transform-origin:50% 50%;transform:scaleY(calc(1 - var(--p)*.93))}
@@ -77,13 +93,13 @@ nav .w{display:flex;justify-content:space-between;align-items:center;height:70px
 .eeg .calm{stroke:var(--ink2);opacity:calc(.15 + var(--p)*.85)}
 .eeg .run{stroke:#fff;stroke-dasharray:90 2400;animation:run 3.4s linear infinite;filter:drop-shadow(0 0 4px rgba(226,81,59,.9));opacity:.95}
 @keyframes run{from{stroke-dashoffset:2490}to{stroke-dashoffset:0}}
-.tag{position:absolute;z-index:3;right:4%;top:84%;display:grid;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.tag{position:absolute;z-index:3;right:2%;top:68%;display:grid;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 :lang(hi) .tag{letter-spacing:.02em;font-size:.86rem;text-transform:none}
 .tag span{grid-area:1/1;display:flex;align-items:center;gap:.5rem;white-space:nowrap}
 .tag span::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 .tag .a{color:var(--coral);opacity:calc(1 - var(--p)*2)}
 .tag .b{color:var(--ink2);opacity:calc(var(--p)*2 - 1)}
-.photo-chip{position:absolute;z-index:3;left:2%;top:6%;display:flex;align-items:center;gap:.7rem;padding:.45rem .9rem .45rem .45rem;border-radius:99px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px -22px rgba(14,26,46,.55),inset 0 0 0 1px rgba(255,255,255,.8);font-size:.76rem;line-height:1.3}
+.photo-chip-unused{position:absolute;z-index:3;left:2%;top:6%;display:flex;align-items:center;gap:.7rem;padding:.45rem .9rem .45rem .45rem;border-radius:99px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px -22px rgba(14,26,46,.55),inset 0 0 0 1px rgba(255,255,255,.8);font-size:.76rem;line-height:1.3}
 .photo-chip img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:45% 12%}
 .photo-chip b{display:block;font-size:.8rem}
 .photo-chip span{color:var(--mute)}
@@ -92,8 +108,7 @@ nav .w{display:flex;justify-content:space-between;align-items:center;height:70px
 h1{font-family:var(--fd);font-weight:400;font-size:clamp(2.7rem,11vw,5.4rem);line-height:.98;margin:1.1rem 0 .5rem;text-wrap:balance}
 :lang(hi) h1{font-family:var(--fhd);font-size:clamp(2.5rem,10.5vw,4.9rem);line-height:1.12;letter-spacing:0}
 .alt{font-family:var(--fd);font-style:italic;font-size:clamp(1.15rem,3.2vw,1.6rem);color:var(--ink2)}
-:lang(hi) .alt{font-family:var(--fd)}
-.alt [lang=hi]{font-family:"Mukta",sans-serif;font-style:normal;font-weight:500}
+:lang(hi) .alt{font-family:"Mukta",sans-serif;font-style:normal;font-weight:500}
 .spec{margin-top:1.1rem;font-size:1.06rem;color:var(--mute);max-width:48ch}
 .spec b{color:var(--ink);font-weight:600}
 .creds{display:grid;grid-template-columns:repeat(3,1fr);margin:1.8rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -254,35 +269,36 @@ details p{margin-top:10px;color:var(--mute)}
 </style>
 </head>
 <body>
-<div class="im-ribbon ribbon">Private preview designed for <b>Dr Jaydeep Kumar Sharma</b> by Indus Mantra · not public or searchable</div>
+<div class="im-ribbon ribbon"><span data-l="hi"><b>डॉ. जयदीप कुमार शर्मा</b> के लिए इंडस मंत्रा का निजी प्रीव्यू · सार्वजनिक नहीं, सर्च में नहीं दिखता</span><span data-l="en">Private preview designed for <b>Dr Jaydeep Kumar Sharma</b> by Indus Mantra · not public or searchable</span></div>
 
 <section class="hero" id="top">
   <nav id="nav" data-stick="#top"><div class="w">
     <a class="brand" href="#top"><span class="mark"><svg viewBox="0 0 24 12" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h5l2-5 3 10 2.5-7L15 6" stroke="#F2826A"/><path d="M15 6h8" stroke="#fff"/></svg></span>
-      <span><b><span data-l="hi">डॉ. जयदीप कुमार शर्मा</span><span data-l="en">Dr Jaydeep Kumar Sharma</span></b><small>Neurologist · Gwalior</small></span></a>
+      <span><b><span data-l="hi">डॉ. जयदीप कुमार शर्मा</span><span data-l="en">Dr Jaydeep Kumar Sharma</span></b><small><span data-l="hi">न्यूरोलॉजिस्ट · ग्वालियर</span><span data-l="en">Neurologist · Gwalior</span></small></span></a>
     <div class="navr"><div class="lang" role="group" aria-label="Language"><button type="button" data-set="hi" aria-pressed="true">हिं</button><button type="button" data-set="en" aria-pressed="false">EN</button></div><a class="navcall" href="tel:+919826420929">98264 20929</a></div>
   </div></nav>
 
   <div class="w hgrid">
-    <div class="stage" role="img" aria-label="A brain made of nerve pathways, one half coral, one half calm blue">
-      <div class="brain"><img src="/assets/drjaydeepkumarsharma/neuro.webp" alt="" width="724" height="724" fetchpriority="high"></div>
+    <div class="stage">
+      <div class="brain" aria-hidden="true"><img src="/assets/drjaydeepkumarsharma/neuro.webp" alt="" width="724" height="724" fetchpriority="high"></div>
       <div class="eeg" aria-hidden="true"><svg viewBox="0 0 1200 120" preserveAspectRatio="none"><g class="wv"><path class="storm" id="wv1" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path class="calm" id="wv2" fill="none" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path class="run" id="wv3" fill="none" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></g></svg></div>
       <div class="tag" aria-hidden="true"><span class="a"><span data-l="hi">बेचैनी</span><span data-l="en">Noise</span></span><span class="b"><span data-l="hi">सुकून</span><span data-l="en">Calm</span></span></div>
-      <div class="photo-chip"><img src="/assets/drjaydeepkumarsharma/photo.webp" alt="Dr Jaydeep Kumar Sharma" width="741" height="800"><div><b>Brainwell Neurospine Center</b><span>Hospital Road, Lashkar</span></div></div>
+      <figure class="portrait"><div class="arch"><img src="/assets/drjaydeepkumarsharma/photo.webp" alt="Dr Jaydeep Kumar Sharma" width="640" height="800" fetchpriority="high"></div>
+        <figcaption class="plaque"><b><em>MBBS · MD <span data-l="hi">(मेडिसिन)</span><span data-l="en">(Medicine)</span></em><em>DM <span data-l="hi">(न्यूरोलॉजी)</span><span data-l="en">(Neurology)</span></em></b><span data-l="hi">कंसल्टेंट न्यूरोलॉजिस्ट</span><span data-l="en">Consultant Neurologist</span></figcaption></figure>
     </div>
 
     <div class="copy">
       <span class="eyebrow"><i></i><span data-l="hi">मस्तिष्क, रीढ़ एवं नस रोग विशेषज्ञ</span><span data-l="en">Brain, spine &amp; nerve specialist</span></span>
       <h1><span data-l="hi">डॉ. जयदीप कुमार शर्मा</span><span data-l="en">Dr Jaydeep Kumar Sharma</span></h1>
-      <p class="alt"><span data-l="hi">Consultant Neurologist, Gwalior</span><span data-l="en"><span lang="hi">कंसल्टेंट न्यूरोफिजीशियन</span> · Gwalior</span></p>
+      <p class="alt"><span data-l="hi">कंसल्टेंट न्यूरोफिजीशियन, ग्वालियर</span><span data-l="en">Consultant Neurophysician, Gwalior</span></p>
       <p class="spec"><span data-l="hi"><b>माइग्रेन, सिरदर्द, मिर्गी, लकवा, पार्किंसन, कमर-गर्दन और नसों के दर्द</b> का इलाज। ब्रेनवेल न्यूरोस्पाइन सेंटर, हॉस्पिटल रोड, लश्कर।</span><span data-l="en"><b>Migraine, headache, epilepsy, stroke, Parkinson's, back, neck and nerve pain.</b> At Brainwell Neurospine Center, Hospital Road, Lashkar.</span></p>
       <div class="creds">
-        <div><b>DM</b><span data-l="hi">न्यूरोलॉजी · SMS जयपुर</span><span data-l="en">Neurology · SMS Jaipur</span></div>
-        <div><b>4.9<sup>★</sup></b><span data-l="hi">864 Google रिव्यू</span><span data-l="en">864 Google reviews</span></div>
-        <div><b>MD</b><span data-l="hi">इंटरनल मेडिसिन</span><span data-l="en">Internal Medicine</span></div>
+        <div><b>DM</b><span data-l="hi">न्यूरोलॉजी · एसएमएस जयपुर</span><span data-l="en">Neurology · SMS Jaipur</span></div>
+        <div><b>4.9<sup>★</sup></b><span data-l="hi">864 गूगल रिव्यू</span><span data-l="en">864 Google reviews</span></div>
+        <div><b>10933</b><span data-l="hi">म.प्र. मेडिकल काउंसिल पंजीकरण</span><span data-l="en">MP Medical Council reg.</span></div>
       </div>
       <div class="ctas">
-        <a class="btn p" href="https://wa.me/919549409890?text=Namaste%20Doctor%2C%20I%20want%20to%20book%20an%20appointment." rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg><span data-l="hi">WhatsApp पर अपॉइंटमेंट</span><span data-l="en">Book on WhatsApp</span></a>
+        <a class="btn p" href="https://wa.me/919549409890?text=Namaste%20Doctor%2C%20I%20want%20to%20book%20an%20appointment." rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg><span data-l="hi">व्हाट्सऐप पर अपॉइंटमेंट</span><span data-l="en">Book on WhatsApp</span></a>
         <a class="btn g" href="tel:+919826420929"><span data-l="hi">कॉल करें</span><span data-l="en">Call</span></a>
       </div>
     </div>
@@ -328,23 +344,23 @@ details p{margin-top:10px;color:var(--mute)}
     <p><span data-l="hi"><b>5 मिनट से ज़्यादा चले, होश आने से पहले दूसरा दौरा पड़े, या साँस लेने या होश में आने में तकलीफ़ हो:</b> तुरंत इमरजेंसी मदद लें।</span><span data-l="en"><b>Lasts more than 5 minutes, another starts before they recover, or they struggle to breathe or wake up:</b> get emergency help immediately.</span></p>
     <span class="n108"><small><span data-l="hi">एम्बुलेंस</span><span data-l="en">Ambulance</span></small>108</span>
   </div>
-  <p class="src"><span data-l="hi">डॉ. जयदीप शर्मा की Google पोस्ट "Seizure First Aid" (नवंबर 2026) से। दौरे के बाद कारण जानने के लिए न्यूरोलॉजिस्ट से जाँच कराएँ।</span><span data-l="en">From Dr Jaydeep Sharma's Google post "Seizure First Aid" (Nov 2026). Afterwards, see a neurologist to find the cause.</span></p>
+  <p class="src"><span data-l="hi">दौरे में प्राथमिक उपचार पर डॉ. जयदीप शर्मा की गूगल पोस्ट (नवंबर 2026) से। दौरे के बाद कारण जानने के लिए न्यूरोलॉजिस्ट से जाँच कराएँ।</span><span data-l="en">From Dr Jaydeep Sharma's Google post "Seizure First Aid" (Nov 2026). Afterwards, see a neurologist to find the cause.</span></p>
 </div></section>
 
 <section id="doctor"><div class="w doc">
-  <figure class="frame reveal"><img src="/assets/drjaydeepkumarsharma/photo.webp" alt="Dr Jaydeep Kumar Sharma checking a patient's reflexes" width="741" height="800" loading="lazy">
+  <figure class="frame reveal"><img src="/assets/drjaydeepkumarsharma/clinic.webp" alt="Dr Jaydeep Kumar Sharma checking a patient's reflexes" width="741" height="800" loading="lazy">
     <figcaption><span data-l="hi">नसों की जाँच के दौरान रिफ़्लेक्स देखते हुए।</span><span data-l="en">Checking reflexes during a nerve examination.</span></figcaption></figure>
   <div class="reveal">
     <span class="eyebrow"><i></i><span data-l="hi">डॉक्टर के बारे में</span><span data-l="en">About the doctor</span></span>
     <h2 style="margin:.8rem 0 1rem"><span data-l="hi">पहले मेडिसिन, <em>फिर न्यूरोलॉजी</em></span><span data-l="en">A physician first, <em>then a neurologist</em></span></h2>
-    <p class="lead"><span data-l="hi">डॉ. जयदीप कुमार शर्मा ने पहले इंटरनल मेडिसिन में MD किया, फिर SMS मेडिकल कॉलेज, जयपुर से न्यूरोलॉजी में DM। आज वे ग्वालियर के हॉस्पिटल रोड पर ब्रेनवेल न्यूरोस्पाइन सेंटर में कंसल्टेंट न्यूरोलॉजिस्ट हैं।</span><span data-l="en">Dr Jaydeep Kumar Sharma first trained in internal medicine (MD), then specialised in neurology with a DM from SMS Medical College, Jaipur. He is a Consultant Neurologist at Brainwell Neurospine Center on Hospital Road, Gwalior.</span></p>
+    <p class="lead"><span data-l="hi">डॉ. जयदीप कुमार शर्मा ने पहले इंटरनल मेडिसिन में MD किया, फिर एसएमएस मेडिकल कॉलेज, जयपुर से न्यूरोलॉजी में DM। आज वे ग्वालियर के हॉस्पिटल रोड पर ब्रेनवेल न्यूरोस्पाइन सेंटर में कंसल्टेंट न्यूरोलॉजिस्ट हैं।</span><span data-l="en">Dr Jaydeep Kumar Sharma first trained in internal medicine (MD), then specialised in neurology with a DM from SMS Medical College, Jaipur. He is a Consultant Neurologist at Brainwell Neurospine Center on Hospital Road, Gwalior.</span></p>
     <ol class="path">
       <li><b>MBBS</b></li>
       <li><b>MD</b><span data-l="hi">इंटरनल मेडिसिन</span><span data-l="en">Internal Medicine</span></li>
-      <li><b>DM</b><span data-l="hi">न्यूरोलॉजी · SMS मेडिकल कॉलेज एवं हॉस्पिटल, जयपुर · 2018</span><span data-l="en">Neurology · SMS Medical College &amp; Hospital, Jaipur · 2018</span></li>
+      <li><b>DM</b><span data-l="hi">न्यूरोलॉजी · एसएमएस मेडिकल कॉलेज एवं हॉस्पिटल, जयपुर · 2018</span><span data-l="en">Neurology · SMS Medical College &amp; Hospital, Jaipur · 2018</span></li>
       <li class="now"><b><span data-l="hi">कंसल्टेंट न्यूरोलॉजिस्ट</span><span data-l="en">Consultant Neurologist</span></b><span data-l="hi">ब्रेनवेल न्यूरोस्पाइन सेंटर, ग्वालियर</span><span data-l="en">Brainwell Neurospine Center, Gwalior</span></li>
     </ol>
-    <span class="reg">MBBS, MD (Internal Medicine), DM (Neurology) · MP Medical Council reg. 10933</span>
+    <span class="reg"><span data-l="hi">MBBS, MD (इंटरनल मेडिसिन), DM (न्यूरोलॉजी) · म.प्र. मेडिकल काउंसिल पंजीकरण 10933</span><span data-l="en">MBBS, MD (Internal Medicine), DM (Neurology) · MP Medical Council reg. 10933</span></span>
   </div>
 </div></section>
 
@@ -352,7 +368,7 @@ details p{margin-top:10px;color:var(--mute)}
   <div class="sh reveal"><span class="eyebrow"><i></i><span data-l="hi">मरीज़ों की राय</span><span data-l="en">Patient reviews</span></span>
     <h2><span data-l="hi">सालों का सिरदर्द, <em>अब सुकून</em></span><span data-l="en">Years of headaches, <em>finally quiet</em></span></h2></div>
   <div class="score reveal">
-    <div class="sc1"><span class="big">4.9<small>★</small></span><p class="of"><span data-l="hi">864 Google रिव्यू</span><span data-l="en">864 Google reviews</span></p></div>
+    <div class="sc1"><span class="big">4.9<small>★</small></span><p class="of"><span data-l="hi">864 गूगल रिव्यू</span><span data-l="en">864 Google reviews</span></p></div>
     <div class="bars" aria-label="Rating breakdown">
       <div><span>5</span><i style="--w:95.5%"></i><span>825</span></div>
       <div><span>4</span><i style="--w:.9%"></i><span>8</span></div>
@@ -362,9 +378,9 @@ details p{margin-top:10px;color:var(--mute)}
     </div>
   </div>
   <div class="qs">
-    <figure class="q reveal"><span class="mk">“</span><p>Best doctor in gwalior, specially for woman patients with migrane, disturbence in sleep, I was treated with him, best diagnosis.</p><footer><i>Y</i><span><b>yogita baghel</b><small>Google · Nov 2026</small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p>Exceptional Doctor with straightforward and direct consultation, very understanding and supportive.</p><footer><i>A</i><span><b>Aditi Paliwal</b><small>Google · Oct 2026</small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p>Dr Jaydeep sharma is an excellent neurologist in Gwalior. My mother is having Migraine since last 30 years and she is taking treatment for this. Doctor has cured all my mother&#x27;s problem in just 6 months. He prescribes very good medicine. I had a great visit and the doctor demeanor has really put me at ease so I highly recommend this clinic.</p><footer><i>M</i><span><b>Mayuri Jain</b><small>Google · Nov 2022</small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p>There was a patient in my family who was suffering from back pain and unbearable migraine pain for a long time. He took several treatments from several doctors but he didn&#x27;t get any relief. Soon a friend of our family told us about Dr. Jaydeep sharma and we started to take treatment from him . I am writing this review full of happiness because he got relief from both of his symptoms after getting treatment from dr. Jaydeep sharma sir . He is very intelligent doctor and a very nice human being as well</p><footer><i>S</i><span><b>Shubham Sharma</b><small>Google · Nov 2020</small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p>Young efficient highly qualified doctor...with good skills..really a boon to gwalior.i also visited him 4months back for a headache which was there since three long years.now WID his treatment m much relieved.....he gives proper time to d patient and examines well</p><footer><i>N</i><span><b>neha chaturvedi</b><small>Google · Nov 2019</small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p>A very kind , humble and talented doctor who listens to the patient In detail. Highly recommended neurologist</p><footer><i>S</i><span><b>Shyam Gupta</b><small>Google · Nov 2020</small></span></footer></figure>
+    <figure class="q reveal"><span class="mk">“</span><p><span data-l="hi">ग्वालियर के सबसे अच्छे डॉक्टर, ख़ासकर माइग्रेन और नींद की परेशानी वाली महिला मरीज़ों के लिए। मेरा इलाज इन्हीं से हुआ, सबसे अच्छी जाँच।</span><span data-l="en">Best doctor in gwalior, specially for woman patients with migrane, disturbence in sleep, I was treated with him, best diagnosis.</span></p><footer><i><span data-l="hi">य</span><span data-l="en">Y</span></i><span><b><span data-l="hi">योगिता बघेल</span><span data-l="en">yogita baghel</span></b><small><span data-l="hi">गूगल · नवंबर 2026</span><span data-l="en">Google · Nov 2026</span></small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p><span data-l="hi">बेहतरीन डॉक्टर, सीधी और साफ़ बात करने वाले, बहुत समझने वाले और साथ देने वाले।</span><span data-l="en">Exceptional Doctor with straightforward and direct consultation, very understanding and supportive.</span></p><footer><i><span data-l="hi">अ</span><span data-l="en">A</span></i><span><b><span data-l="hi">अदिति पालीवाल</span><span data-l="en">Aditi Paliwal</span></b><small><span data-l="hi">गूगल · अक्टूबर 2026</span><span data-l="en">Google · Oct 2026</span></small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p><span data-l="hi">डॉ. जयदीप शर्मा ग्वालियर के बेहतरीन न्यूरोलॉजिस्ट हैं। मेरी माँ को पिछले 30 साल से माइग्रेन है और वे इसका इलाज ले रही हैं। डॉक्टर ने सिर्फ़ 6 महीने में मेरी माँ की सारी तकलीफ़ ठीक कर दी। वे बहुत अच्छी दवाइयाँ लिखते हैं। मेरा अनुभव बहुत अच्छा रहा और डॉक्टर के व्यवहार से मुझे सच में सुकून मिला, इसलिए मैं इस क्लिनिक की पूरी सिफ़ारिश करती हूँ।</span><span data-l="en">Dr Jaydeep sharma is an excellent neurologist in Gwalior. My mother is having Migraine since last 30 years and she is taking treatment for this. Doctor has cured all my mother&#x27;s problem in just 6 months. He prescribes very good medicine. I had a great visit and the doctor demeanor has really put me at ease so I highly recommend this clinic.</span></p><footer><i><span data-l="hi">म</span><span data-l="en">M</span></i><span><b><span data-l="hi">मयूरी जैन</span><span data-l="en">Mayuri Jain</span></b><small><span data-l="hi">गूगल · नवंबर 2022</span><span data-l="en">Google · Nov 2022</span></small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p><span data-l="hi">मेरे परिवार में एक मरीज़ लंबे समय से कमर दर्द और असहनीय माइग्रेन के दर्द से परेशान थे। उन्होंने कई डॉक्टरों से इलाज कराया, पर कोई आराम नहीं मिला। फिर परिवार के एक दोस्त ने हमें डॉ. जयदीप शर्मा के बारे में बताया और हमने उनसे इलाज शुरू किया। मैं यह रिव्यू बहुत ख़ुशी से लिख रहा हूँ, क्योंकि डॉ. जयदीप शर्मा सर के इलाज से उन्हें दोनों तकलीफ़ों में आराम मिला। वे बहुत समझदार डॉक्टर हैं और बहुत अच्छे इंसान भी।</span><span data-l="en">There was a patient in my family who was suffering from back pain and unbearable migraine pain for a long time. He took several treatments from several doctors but he didn&#x27;t get any relief. Soon a friend of our family told us about Dr. Jaydeep sharma and we started to take treatment from him . I am writing this review full of happiness because he got relief from both of his symptoms after getting treatment from dr. Jaydeep sharma sir . He is very intelligent doctor and a very nice human being as well</span></p><footer><i><span data-l="hi">श</span><span data-l="en">S</span></i><span><b><span data-l="hi">शुभम शर्मा</span><span data-l="en">Shubham Sharma</span></b><small><span data-l="hi">गूगल · नवंबर 2020</span><span data-l="en">Google · Nov 2020</span></small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p><span data-l="hi">युवा, कुशल और बहुत पढ़े-लिखे डॉक्टर… अच्छी काबिलियत के साथ… सच में ग्वालियर के लिए वरदान। मैं भी 4 महीने पहले तीन साल से चले आ रहे सिरदर्द के लिए उनके पास गई थी। अब उनके इलाज से मुझे बहुत आराम है… वे मरीज़ को पूरा समय देते हैं और अच्छे से जाँच करते हैं।</span><span data-l="en">Young efficient highly qualified doctor...with good skills..really a boon to gwalior.i also visited him 4months back for a headache which was there since three long years.now WID his treatment m much relieved.....he gives proper time to d patient and examines well</span></p><footer><i><span data-l="hi">न</span><span data-l="en">N</span></i><span><b><span data-l="hi">नेहा चतुर्वेदी</span><span data-l="en">neha chaturvedi</span></b><small><span data-l="hi">गूगल · नवंबर 2019</span><span data-l="en">Google · Nov 2019</span></small></span></footer></figure><figure class="q reveal"><span class="mk">“</span><p><span data-l="hi">बहुत दयालु, विनम्र और काबिल डॉक्टर, जो मरीज़ की बात ध्यान से सुनते हैं। न्यूरोलॉजिस्ट के लिए पूरी सिफ़ारिश।</span><span data-l="en">A very kind , humble and talented doctor who listens to the patient In detail. Highly recommended neurologist</span></p><footer><i><span data-l="hi">श</span><span data-l="en">S</span></i><span><b><span data-l="hi">श्याम गुप्ता</span><span data-l="en">Shyam Gupta</span></b><small><span data-l="hi">गूगल · नवंबर 2020</span><span data-l="en">Google · Nov 2020</span></small></span></footer></figure>
   </div>
-  <p class="note"><span data-l="hi">रिव्यू Google Maps से, जैसे लिखे गए वैसे ही।</span><span data-l="en">Reviews quoted word for word from Google Maps.</span> <a href="https://www.google.com/maps/place/?q=place_id:ChIJ-_HmFw7FdjkRFCCH-_3MK08" rel="noopener"><span data-l="hi">सभी रिव्यू पढ़ें →</span><span data-l="en">Read all reviews →</span></a></p>
+  <p class="note"><span data-l="hi">रिव्यू गूगल मैप्स से। मरीज़ों ने अंग्रेज़ी में लिखे थे, यहाँ उनका हिंदी अनुवाद है; मूल शब्द अंग्रेज़ी पेज पर हैं।</span><span data-l="en">Reviews quoted word for word from Google Maps.</span> <a href="https://www.google.com/maps/place/?q=place_id:ChIJ-_HmFw7FdjkRFCCH-_3MK08" rel="noopener"><span data-l="hi">सभी रिव्यू पढ़ें →</span><span data-l="en">Read all reviews →</span></a></p>
 </div></section>
 
 <section id="visit"><div class="w">
@@ -373,17 +389,17 @@ details p{margin-top:10px;color:var(--mute)}
   <div class="vgrid">
     <div class="panel reveal">
       <h3><span data-l="hi">ब्रेनवेल न्यूरोस्पाइन सेंटर</span><span data-l="en">Brainwell Neurospine Center</span></h3>
-      <ul class="hours" data-hours><li data-d="1"><span><span data-l="hi">सोमवार</span><span data-l="en">Monday</span></span><span>10:00 AM–3:00 PM · 6:30–8:30 PM</span></li><li data-d="2"><span><span data-l="hi">मंगलवार</span><span data-l="en">Tuesday</span></span><span>10:00 AM–3:00 PM</span></li><li data-d="3"><span><span data-l="hi">बुधवार</span><span data-l="en">Wednesday</span></span><span>10:00 AM–3:00 PM</span></li><li data-d="4"><span><span data-l="hi">गुरुवार</span><span data-l="en">Thursday</span></span><span>10:00 AM–3:00 PM</span></li><li data-d="5"><span><span data-l="hi">शुक्रवार</span><span data-l="en">Friday</span></span><span>10:00 AM–3:00 PM</span></li><li data-d="6"><span><span data-l="hi">शनिवार</span><span data-l="en">Saturday</span></span><span>10:00 AM–3:00 PM</span></li><li data-d="0"><span><span data-l="hi">रविवार</span><span data-l="en">Sunday</span></span><span>Closed</span></li></ul>
+      <ul class="hours" data-hours><li data-d="1"><span><span data-l="hi">सोमवार</span><span data-l="en">Monday</span></span><span><span data-l="hi">सुबह 10:00–दोपहर 3:00 · शाम 6:30–रात 8:30</span><span data-l="en">10:00 AM–3:00 PM · 6:30–8:30 PM</span></span></li><li data-d="2"><span><span data-l="hi">मंगलवार</span><span data-l="en">Tuesday</span></span><span><span data-l="hi">सुबह 10:00–दोपहर 3:00</span><span data-l="en">10:00 AM–3:00 PM</span></span></li><li data-d="3"><span><span data-l="hi">बुधवार</span><span data-l="en">Wednesday</span></span><span><span data-l="hi">सुबह 10:00–दोपहर 3:00</span><span data-l="en">10:00 AM–3:00 PM</span></span></li><li data-d="4"><span><span data-l="hi">गुरुवार</span><span data-l="en">Thursday</span></span><span><span data-l="hi">सुबह 10:00–दोपहर 3:00</span><span data-l="en">10:00 AM–3:00 PM</span></span></li><li data-d="5"><span><span data-l="hi">शुक्रवार</span><span data-l="en">Friday</span></span><span><span data-l="hi">सुबह 10:00–दोपहर 3:00</span><span data-l="en">10:00 AM–3:00 PM</span></span></li><li data-d="6"><span><span data-l="hi">शनिवार</span><span data-l="en">Saturday</span></span><span><span data-l="hi">सुबह 10:00–दोपहर 3:00</span><span data-l="en">10:00 AM–3:00 PM</span></span></li><li data-d="0"><span><span data-l="hi">रविवार</span><span data-l="en">Sunday</span></span><span><span data-l="hi">बंद</span><span data-l="en">Closed</span></span></li></ul>
       <p class="hnote"><span data-l="hi">आने से पहले कॉल करके समय पक्का कर लें।</span><span data-l="en">Please call to confirm before you visit.</span></p>
       <div class="phones">
-        <a class="btn p" href="https://wa.me/919549409890?text=Namaste%20Doctor%2C%20I%20want%20to%20book%20an%20appointment." rel="noopener">WhatsApp · 95494 09890</a>
+        <a class="btn p" href="https://wa.me/919549409890?text=Namaste%20Doctor%2C%20I%20want%20to%20book%20an%20appointment." rel="noopener"><span data-l="hi">व्हाट्सऐप · 95494 09890</span><span data-l="en">WhatsApp · 95494 09890</span></a>
         <a class="btn g" href="tel:+919826420929"><span data-l="hi">कॉल · 98264 20929</span><span data-l="en">Call · 98264 20929</span></a>
         <a class="btn g" href="tel:+917000262912"><span data-l="hi">क्लिनिक · 70002 62912</span><span data-l="en">Clinic · 70002 62912</span></a>
       </div>
     </div>
     <div class="panel reveal">
       <div class="map"><iframe title="Clinic location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=26.1977168,78.161194&amp;z=17&amp;output=embed"></iframe></div>
-      <a class="locate" href="https://www.google.com/maps/search/?api=1&amp;query=26.1977168,78.161194&amp;query_place_id=ChIJ-_HmFw7FdjkRFCCH-_3MK08" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-l="hi">Google Maps में खोलें</span><span data-l="en">Open in Google Maps</span></a>
+      <a class="locate" href="https://www.google.com/maps/search/?api=1&amp;query=26.1977168,78.161194&amp;query_place_id=ChIJ-_HmFw7FdjkRFCCH-_3MK08" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-l="hi">गूगल मैप्स में खोलें</span><span data-l="en">Open in Google Maps</span></a>
       <p class="addr"><span data-l="hi">हॉस्पिटल रोड, चांडक हॉस्पिटल के पास, कार्तिक के सामने, ललितपुर कॉलोनी, लश्कर, ग्वालियर (म.प्र.) 474009</span><span data-l="en">Hospital Rd, near Chandak Hospital, in front of Kartik, Lalitpur Colony, Lashkar, Gwalior, Madhya Pradesh 474009, India</span><br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=26.1977168,78.161194" rel="noopener"><span data-l="hi">रास्ता देखें →</span><span data-l="en">Get directions →</span></a></p>
     </div>
   </div>
@@ -392,18 +408,18 @@ details p{margin-top:10px;color:var(--mute)}
 <section id="faq" style="padding-top:20px"><div class="w" style="max-width:840px">
   <div class="sh reveal"><h2><span data-l="hi">अक्सर पूछे जाने वाले <em>सवाल</em></span><span data-l="en">Common <em>questions</em></span></h2></div>
   <details open><summary><span data-l="hi">न्यूरोलॉजिस्ट और न्यूरोसर्जन में क्या फ़र्क है?</span><span data-l="en">Neurologist or neurosurgeon?</span></summary><p><span data-l="hi">न्यूरोलॉजिस्ट दिमाग़, रीढ़ और नसों की बीमारियों की पहचान और इलाज दवाओं व जाँच से करते हैं। न्यूरोसर्जन ऑपरेशन करते हैं। सिरदर्द, दौरे और नसों के दर्द में पहले न्यूरोलॉजिस्ट को दिखाया जाता है।</span><span data-l="en">A neurologist diagnoses and treats brain, spine and nerve problems with medicines and tests. A neurosurgeon operates. For headaches, seizures and nerve pain you usually see a neurologist first.</span></p></details>
-  <details><summary><span data-l="hi">अपॉइंटमेंट कैसे लें?</span><span data-l="en">How do I book?</span></summary><p><span data-l="hi">95494 09890 पर WhatsApp करें, या 98264 20929 / 70002 62912 पर कॉल करें।</span><span data-l="en">WhatsApp 95494 09890, or call 98264 20929 or the clinic on 70002 62912.</span></p></details>
+  <details><summary><span data-l="hi">अपॉइंटमेंट कैसे लें?</span><span data-l="en">How do I book?</span></summary><p><span data-l="hi">95494 09890 पर व्हाट्सऐप करें, या 98264 20929 / 70002 62912 पर कॉल करें।</span><span data-l="en">WhatsApp 95494 09890, or call 98264 20929 or the clinic on 70002 62912.</span></p></details>
   <details><summary><span data-l="hi">पहली बार आते समय क्या लाएँ?</span><span data-l="en">What should I bring?</span></summary><p><span data-l="hi">पुराने पर्चे, MRI या CT की रिपोर्ट और फ़िल्म, और जो दवाएँ आप ले रहे हैं उनकी सूची।</span><span data-l="en">Old prescriptions, any MRI or CT reports and films, and a list of the medicines you take.</span></p></details>
 </div></section>
 
 <footer class="foot"><div class="w">
-  <div><b><span data-l="hi">डॉ. जयदीप कुमार शर्मा</span><span data-l="en">Dr Jaydeep Kumar Sharma</span></b><br>Consultant Neurologist · Brainwell Neurospine Center · Gwalior · <a href="https://www.instagram.com/drjaydeepkumarsharma/" rel="noopener">Instagram</a></div>
-  <div>Website by <a href="https://indusmantra.com" rel="noopener">Indus Mantra</a> · 7803018483</div>
+  <div><b><span data-l="hi">डॉ. जयदीप कुमार शर्मा</span><span data-l="en">Dr Jaydeep Kumar Sharma</span></b><br><span data-l="hi">कंसल्टेंट न्यूरोलॉजिस्ट · ब्रेनवेल न्यूरोस्पाइन सेंटर · ग्वालियर · <a href="https://www.instagram.com/drjaydeepkumarsharma/" rel="noopener">इंस्टाग्राम</a></span><span data-l="en">Consultant Neurologist · Brainwell Neurospine Center · Gwalior · <a href="https://www.instagram.com/drjaydeepkumarsharma/" rel="noopener">Instagram</a></span></div>
+  <div><span data-l="hi">वेबसाइट: <a href="https://indusmantra.com" rel="noopener">इंडस मंत्रा</a> · 7803018483</span><span data-l="en">Website by <a href="https://indusmantra.com" rel="noopener">Indus Mantra</a> · 7803018483</span></div>
 </div></footer>
 
 <div class="dock">
   <a class="btn g" href="tel:+919826420929"><span data-l="hi">कॉल</span><span data-l="en">Call</span></a>
-  <a class="btn p" href="https://wa.me/919549409890?text=Namaste%20Doctor%2C%20I%20want%20to%20book%20an%20appointment." rel="noopener"><span data-l="hi">WhatsApp अपॉइंटमेंट</span><span data-l="en">Book on WhatsApp</span></a>
+  <a class="btn p" href="https://wa.me/919549409890?text=Namaste%20Doctor%2C%20I%20want%20to%20book%20an%20appointment." rel="noopener"><span data-l="hi">व्हाट्सऐप अपॉइंटमेंट</span><span data-l="en">Book on WhatsApp</span></a>
 </div>
 
 <script>/* Indus Mantra base kit behaviours, driven by data attributes:
