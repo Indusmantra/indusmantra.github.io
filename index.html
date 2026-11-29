@@ -1,1 +1,66 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Indus Mantra</title></head><body style="font-family:sans-serif;text-align:center;padding:4em"><h1>Indus Mantra</h1><p>Coming soon.</p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indus Mantra</title>
+<meta name="description" content="Indus Mantra">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Inter:wght@300&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#000;color:#fff;overflow:hidden}
+  body{font-family:"Cormorant Garamond",Georgia,serif}
+
+  /* put bg.mp4 (and optionally bg.jpg as a still fallback) next to this file */
+  video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity 2.5s ease}
+  video.ready{opacity:1}
+
+  .shade{position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:
+      radial-gradient(ellipse at 50% 50%,transparent 30%,rgba(0,0,0,.85) 100%),
+      linear-gradient(180deg,rgba(0,0,0,.3) 0%,transparent 25%,transparent 55%,rgba(0,0,0,.88) 100%)}
+  .grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.08;mix-blend-mode:screen;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+  main{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:14vh}
+  h1{font-weight:400;font-size:clamp(1.6rem,4.4vw,3.1rem);letter-spacing:.62em;text-indent:.62em;text-transform:uppercase;
+    background:linear-gradient(180deg,#fff7e8 0%,#e8cf9f 55%,#9c7a45 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 20px rgba(0,0,0,.6))}
+  .rule{display:flex;align-items:center;gap:16px;margin-top:22px}
+  .rule span{height:1px;width:min(16vw,120px);background:linear-gradient(90deg,transparent,rgba(232,180,90,.6))}
+  .rule span:last-child{background:linear-gradient(270deg,transparent,rgba(232,180,90,.6))}
+  .rule b{width:5px;height:5px;background:#e8b45a;transform:rotate(45deg);box-shadow:0 0 10px #e8b45a}
+
+  .corner{position:fixed;z-index:3;font-family:"Inter",system-ui,sans-serif;font-weight:300;font-size:.62rem;letter-spacing:.32em;
+    text-transform:uppercase;color:rgba(255,255,255,.32)}
+  .tl{top:28px;left:32px}.tr{top:28px;right:32px}.bl{bottom:28px;left:32px}.br{bottom:28px;right:32px}
+  @media (max-width:600px){.tr,.bl{display:none}.corner{font-size:.55rem}.tl{left:20px}.br{right:20px}}
+</style>
+</head>
+<body>
+<video id="bg" autoplay muted loop playsinline preload="auto" poster="bg.jpg">
+  <source src="bg.mp4" type="video/mp4">
+</video>
+<div class="shade"></div>
+<div class="grain"></div>
+
+<div class="corner tl">IM — 001</div>
+<div class="corner tr">26.2183° N · 78.1828° E</div>
+<div class="corner bl">Gwalior · India</div>
+<div class="corner br">MMXXVI</div>
+
+<main>
+  <h1>Indus Mantra</h1>
+  <div class="rule"><span></span><b></b><span></span></div>
+</main>
+
+<script>
+  var v=document.getElementById('bg');
+  function show(){v.classList.add('ready')}
+  if(v.readyState>=3)show();else v.addEventListener('canplay',show);
+  v.play&&v.play().catch(function(){show()});
+</script>
+</body>
+</html>
