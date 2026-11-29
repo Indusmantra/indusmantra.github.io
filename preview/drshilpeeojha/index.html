@@ -338,15 +338,16 @@ html[lang=en] .foot b{font:500 1.4rem var(--fe)}
 </div>
 
 <script>/* Indus Mantra base kit behaviours, driven by data attributes:
-   .lang button[data-set=hi|en]   language switch (remembered per visitor)
+   .lang button[data-set=hi|en]   language switch (page always opens in Hindi)
    [data-hours] li[data-d=0-6]    today's row gets .today
    button[data-map="embed url"]   map iframe loads on tap
    .reveal                        gets .on when scrolled into view
    [data-stick="#hero"]           gets .stuck once that element is scrolled past */
 (function(){
   var root=document.documentElement,btns=document.querySelectorAll(".lang button[data-set]");
-  function set(l){root.lang=l;btns.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.set===l)});try{localStorage.setItem("lang",l)}catch(e){}}
-  try{var s=localStorage.getItem("lang");if(s==="en"||s==="hi")set(s)}catch(e){}
+  /* Always opens in Hindi (the user's rule); the switch only changes the current view and is not remembered. */
+  function set(l){root.lang=l;btns.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.set===l)})}
+  set("hi");
   btns.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.set)})});
   document.querySelectorAll('[data-hours] li[data-d="'+new Date().getDay()+'"]').forEach(function(li){li.classList.add("today")});
   document.querySelectorAll("button[data-map]").forEach(function(m){m.addEventListener("click",function(){m.innerHTML='<iframe title="Map" loading="lazy" src="'+m.dataset.map+'"></iframe>'},{once:true})});
