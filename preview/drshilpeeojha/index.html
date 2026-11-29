@@ -55,8 +55,9 @@ html[lang=en] .brand b{font:500 1.4rem var(--fe)}
 .lang{display:flex;border-radius:99px;padding:3px;box-shadow:inset 0 0 0 1px var(--line)}
 .lang button{border:0;background:none;color:var(--mute);font:500 .82rem var(--fb);min-width:44px;min-height:40px;padding:0 .7rem;border-radius:99px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--paper);color:var(--bg)}
-.ncall{display:none;align-items:center;min-height:44px;padding:0 1.1rem;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(243,237,228,.4);text-decoration:none;font-size:.92rem}
-@media(min-width:760px){.ncall{display:inline-flex}}
+.ncall{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 1rem;border-radius:99px;background:rgba(243,237,228,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45);text-decoration:none;font:500 .92rem var(--fb)}
+.ncall svg{width:15px;height:15px}
+@media(max-width:759px){.brand b{display:none}.brand img{opacity:1;transform:none}.ncall .lbl{display:none}.ncall{padding:0 .85rem;font-size:.88rem}}
 
 /* HERO */
 .hero{position:relative;padding:14px}
@@ -74,8 +75,8 @@ html[lang=en] h1 .a,html[lang=en] h1 .r{font-style:italic}
 html[lang=hi] .quote{font:300 clamp(1.1rem,1.7vw,1.35rem)/1.5 var(--fb);font-style:normal}
 .quote small{display:block;margin-top:4px;font:400 .85rem var(--fb);font-style:normal;color:var(--dim)}
 .go{display:flex;align-items:center;gap:22px;margin-top:34px;flex-wrap:wrap}
-.play{display:inline-flex;align-items:center;gap:16px;text-decoration:none;font:500 1.05rem var(--fb);min-height:62px}
-.play i{width:62px;height:62px;border-radius:50%;background:var(--paper);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:1.3rem;transition:transform .35s}
+.play{display:inline-flex;align-items:center;gap:14px;text-decoration:none;font:500 1.05rem var(--fb);min-height:48px}
+.play i{width:46px;height:46px;border-radius:50%;background:var(--paper);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:1rem;transition:transform .35s}
 .play:hover i{transform:translateX(6px)}
 .go .o{color:var(--mute);font-size:.95rem;padding-left:22px;border-left:1px solid var(--line)}
 .wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--mute);text-decoration:none;font-size:.95rem}
@@ -87,8 +88,10 @@ html[lang=hi] .quote{font:300 clamp(1.1rem,1.7vw,1.35rem)/1.5 var(--fb);font-sty
 .doc b{display:block;font:400 1.9rem/1.2 var(--fh)}
 html[lang=en] .doc b{font:500 2.2rem/1.1 var(--fe)}
 .doc small{display:block;color:var(--mute);font-size:.95rem;margin-top:4px}
-.doc .st{display:flex;align-items:baseline;gap:8px;margin-top:10px;color:var(--mute);font-size:.92rem}
-.doc .st em{font:400 1.8rem/1 var(--fe);font-style:normal;color:var(--amber)}
+.rate{display:inline-flex;align-items:center;gap:14px;margin-top:14px;padding:10px 18px 10px 14px;border-radius:18px;background:linear-gradient(135deg,rgba(232,185,140,.22),rgba(232,185,140,.06));box-shadow:inset 0 0 0 1px rgba(232,185,140,.55),0 14px 30px -16px rgba(232,185,140,.5)}
+.rate b{font:500 2.9rem/1 var(--fe);color:var(--amber)}
+.rate i{display:block;font-style:normal;color:#F5C76A;letter-spacing:.12em;font-size:1rem;line-height:1.2}
+.rate small{display:block;color:var(--paper);font-size:.9rem}
 .chap{display:none}
 @media(min-width:1100px){.chap{display:flex;gap:12px;position:absolute;right:28px;bottom:28px}}
 .chap a{width:184px;padding:10px;border-radius:18px;background:rgba(243,237,228,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(243,237,228,.18);text-decoration:none;font-size:.82rem;transition:transform .35s,background .35s}
@@ -201,8 +204,10 @@ html[lang=en] .foot b{font:500 1.4rem var(--fe)}
 .dock .btn{min-height:48px;padding:0 .6rem;font-size:.95rem}
 @media(min-width:760px){.dock{display:none}}
 @media(max-width:899px){
- .frame .bgimg{object-position:78% 30%}
- .frame::before{background:linear-gradient(0deg,rgba(10,8,6,.96) 34%,rgba(10,8,6,.72) 58%,rgba(10,8,6,.35) 80%,rgba(10,8,6,.55))}
+ .frame{justify-content:flex-start}
+ .frame .bgimg{height:66svh;object-position:63% 60%}
+ .frame::before{background:linear-gradient(180deg,rgba(10,8,6,.55) 0%,rgba(10,8,6,0) 16%,rgba(10,8,6,0) 34%,rgba(10,8,6,.88) 58%,#0B0907 68%)}
+ .copy{padding:50svh 24px 0}
  .close::before{background:linear-gradient(0deg,rgba(5,4,4,.97) 30%,rgba(5,4,4,.75) 60%,rgba(5,4,4,.35))}
  .close .bgimg{object-position:62% 20%}
  .close{align-items:flex-end}
@@ -213,11 +218,11 @@ html[lang=en] .foot b{font:500 1.4rem var(--fe)}
 <body>
 <div class="im-ribbon ribbon"><span data-l="hi"><b>डॉ. शिल्पी ओझा</b> के लिए इंडस मंत्रा का निजी प्रीव्यू · सार्वजनिक नहीं, सर्च में नहीं दिखता</span><span data-l="en">Private preview designed for <b>Dr Shilpee Ojha</b> by Indus Mantra · not public or searchable</span></div>
 
-<nav id="nav" data-stick="#top"><div class="w">
+<nav id="nav"><div class="w">
   <a class="brand" href="#top"><img src="/assets/drshilpeeojha/face.webp" alt="" width="40" height="40"><b><span data-l="hi">डॉ. शिल्पी ओझा</span><span data-l="en">Dr Shilpee Ojha</span></b></a>
   <div class="links"><a href="#care"><span data-l="hi">01 देखभाल</span><span data-l="en">01 Care</span></a><a href="#stories"><span data-l="hi">02 कहानियाँ</span><span data-l="en">02 Stories</span></a><a href="#visit"><span data-l="hi">03 मुलाक़ात</span><span data-l="en">03 Visit</span></a></div>
   <div class="navr"><div class="lang" role="group" aria-label="Language"><button type="button" data-set="hi" aria-pressed="true">हिं</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
-    <a class="ncall" href="tel:+919893253870"><span data-l="hi">कॉल · 98932 53870</span><span data-l="en">Call · 98932 53870</span></a></div>
+    <a class="ncall" href="tel:+919893253870"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span class="lbl"><span data-l="hi">कॉल ·</span><span data-l="en">Call ·</span></span> 98932 53870</a></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="frame" id="frame">
@@ -229,9 +234,9 @@ html[lang=en] .foot b{font:500 1.4rem var(--fe)}
     <div class="go"><a class="play" href="tel:+919893253870"><i aria-hidden="true">→</i><span data-l="hi">कॉल करके समय लें</span><span data-l="en">Call to book</span></a>
       <span class="o"><span data-l="hi">सोम–शनि · सुबह 11 और शाम 6 बजे से</span><span data-l="en">Mon–Sat · from 11 AM and 6 PM</span></span></div>
   </div>
-  <div class="doc"><img src="/assets/drshilpeeojha/face.webp" alt="Dr Shilpee Ojha" width="208" height="208">
+  <div class="doc"><img src="/assets/drshilpeeojha/portrait.webp" alt="Dr Shilpee Ojha" width="208" height="208">
     <div><b><span data-l="hi">डॉ. शिल्पी ओझा</span><span data-l="en">Dr Shilpee Ojha</span></b><small><span data-l="hi">स्त्री एवं प्रसूति रोग विशेषज्ञ</span><span data-l="en">Gynaecologist &amp; Obstetrician</span> · MBBS, DGO, MD, DNB</small>
-      <div class="st"><em>4.9</em><span data-l="hi">637 गूगल रिव्यू</span><span data-l="en">637 Google reviews</span></div></div></div>
+      <div class="rate"><b>4.9</b><span><i aria-hidden="true">★★★★★</i><small><span data-l="hi">637 गूगल रिव्यू</span><span data-l="en">637 Google reviews</span></small></span></div></div></div>
   <div class="chap">
     <a href="#care"><img src="/assets/drshilpeeojha/profile.webp" alt="" style="object-position:50% 30%" loading="lazy"><b><span data-l="hi">गर्भावस्था</span><span data-l="en">Pregnancy</span></b><small><span data-l="hi">नौ महीने, हर क़दम</span><span data-l="en">Nine months, every step</span></small></a>
     <a href="#stories"><img src="/assets/drshilpeeojha/shoes.webp" alt="" style="object-position:50% 70%" loading="lazy"><b><span data-l="hi">परिवार की योजना</span><span data-l="en">Planning a family</span></b><small><span data-l="hi">जब इंतज़ार लंबा हो</span><span data-l="en">When the wait is long</span></small></a>
@@ -243,7 +248,7 @@ html[lang=en] .foot b{font:500 1.4rem var(--fe)}
     <h2 class="reveal" style="margin-top:16px"><span data-l="hi">ज़िंदगी के हर <span class="a">पड़ाव</span> पर</span><span data-l="en">For every <span class="a">season</span> of a woman's life</span></h2></div>
     <p class="reveal"><span data-l="hi">पहली माहवारी के सवालों से लेकर माँ बनने तक, और उसके बाद भी। एक ही डॉक्टर, जो आपकी पूरी कहानी जानती हैं।</span><span data-l="en">From first-period questions to motherhood, and beyond. One doctor who knows your whole story.</span></p></div>
   <div class="cgrid">
-    <div class="stage" id="stage"><img class="on" src="/assets/drshilpeeojha/shoes.webp" alt="" loading="lazy"><img src="/assets/drshilpeeojha/profile.webp" alt="" loading="lazy"><img src="/assets/drshilpeeojha/sari.webp" alt="" loading="lazy"><img src="/assets/drshilpeeojha/bw.webp" alt="" loading="lazy"><span class="cap"><span data-l="hi">चित्र प्रतीकात्मक हैं</span><span data-l="en">Images are illustrative</span></span></div>
+    <div class="stage" id="stage"><img class="on" src="/assets/drshilpeeojha/shoes.webp" alt="" loading="lazy"><img src="/assets/drshilpeeojha/profile.webp" alt="" loading="lazy"><img src="/assets/drshilpeeojha/sari.webp" alt="" loading="lazy"><img src="/assets/drshilpeeojha/flowers.webp" alt="" loading="lazy"><span class="cap"><span data-l="hi">चित्र प्रतीकात्मक हैं</span><span data-l="en">Images are illustrative</span></span></div>
     <div>
       <article class="cr" data-i="0"><img class="mimg" src="/assets/drshilpeeojha/shoes.webp" alt="" loading="lazy"><span class="n">i</span>
         <h3><span data-l="hi">जब इंतज़ार लंबा हो जाए</span><span data-l="en">When the waiting grows long</span></h3>
@@ -257,7 +262,7 @@ html[lang=en] .foot b{font:500 1.4rem var(--fe)}
         <h3><span data-l="hi">माहवारी और रोज़ की सेहत</span><span data-l="en">Periods &amp; everyday health</span></h3>
         <p><span data-l="hi">अनियमित या दर्द भरी माहवारी, ज़्यादा ब्लीडिंग, सफ़ेद पानी, और परिवार नियोजन। बिना झिझक बात कीजिए।</span><span data-l="en">Irregular or painful periods, heavy bleeding, discharge, and family planning. Talk without hesitation.</span></p>
         <ul><li><span data-l="hi">माहवारी की समस्याएँ</span><span data-l="en">Period problems</span></li><li><span data-l="hi">परिवार नियोजन</span><span data-l="en">Contraception</span></li><li><span data-l="hi">किशोरियों की सलाह</span><span data-l="en">Teen health</span></li></ul></article>
-      <article class="cr" data-i="3"><img class="mimg" src="/assets/drshilpeeojha/bw.webp" alt="" loading="lazy"><span class="n">iv</span>
+      <article class="cr" data-i="3"><img class="mimg" src="/assets/drshilpeeojha/flowers.webp" alt="" loading="lazy"><span class="n">iv</span>
         <h3><span data-l="hi">40 के बाद का अध्याय</span><span data-l="en">The chapter after 40</span></h3>
         <p><span data-l="hi">रजोनिवृत्ति के बदलाव, बच्चेदानी में गाँठ (फ़ाइब्रॉइड), अनियमित ब्लीडिंग और नियमित जाँच।</span><span data-l="en">Menopause changes, fibroids, irregular bleeding, and routine screening.</span></p>
         <ul><li><span data-l="hi">रजोनिवृत्ति</span><span data-l="en">Menopause</span></li><li><span data-l="hi">फ़ाइब्रॉइड</span><span data-l="en">Fibroids</span></li><li><span data-l="hi">पैप स्मीयर</span><span data-l="en">Pap smear</span></li></ul></article>
@@ -297,7 +302,7 @@ html[lang=en] .foot b{font:500 1.4rem var(--fe)}
   <div class="shead"><div><div class="idx reveal"><span data-l="hi">अध्याय 04</span><span data-l="en">Chapter 04</span><span data-l="hi">मुलाक़ात</span><span data-l="en">Your visit</span></div>
     <h2 class="reveal" style="margin-top:16px"><span data-l="hi">पहली मुलाक़ात, <span class="r">बिना</span> घबराहट</span><span data-l="en">A first visit, <span class="r">without</span> the nerves</span></h2></div></div>
   <div class="vgrid">
-    <div class="card me reveal"><img src="/assets/drshilpeeojha/face.webp" alt="Dr Shilpee Ojha" width="220" height="220" loading="lazy">
+    <div class="card me reveal"><img src="/assets/drshilpeeojha/portrait.webp" alt="Dr Shilpee Ojha" width="220" height="220" loading="lazy">
       <div><h3><span data-l="hi">डॉ. शिल्पी ओझा</span><span data-l="en">Dr Shilpee Ojha</span></h3><p class="deg">MBBS, DGO, MD, DNB, MNAMS, FICMCH</p></div>
       <p><span data-l="hi">स्त्री एवं प्रसूति रोग विशेषज्ञ। मरीज़ कहते हैं कि वे सब कुछ समझाकर बताती हैं, और उनसे मिलकर “लगा जैसे घर का कोई हो।”</span><span data-l="en">Gynaecologist and obstetrician. Patients say she explains everything clearly, and that meeting her “feels like someone from home.”</span></p>
       <div class="fee"><b>₹400</b><span><span data-l="hi">परामर्श शुल्क · कॉल पर पुष्टि कर लें</span><span data-l="en">consultation · please confirm when you call</span></span></div>
@@ -358,6 +363,7 @@ html[lang=en] .foot b{font:500 1.4rem var(--fe)}
   var fr=document.getElementById("frame"),tk=false;
   function upd(){fr.style.setProperty("--p",Math.min(1,scrollY/fr.offsetHeight).toFixed(3));tk=false}
   addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
+  var nav=document.getElementById("nav");function st(){nav.classList.toggle("stuck",scrollY>30)}addEventListener("scroll",st,{passive:true});st();
   /* care: sticky photo follows the chapter in view */
   var imgs=document.querySelectorAll("#stage img");
   if("IntersectionObserver" in window&&imgs.length){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=+e.target.dataset.i;imgs.forEach(function(m,k){m.classList.toggle("on",k===i)})}})},{rootMargin:"-45% 0px -45% 0px"});
