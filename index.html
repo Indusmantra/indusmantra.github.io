@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Inter:wght@300&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%;background:#000;color:#fff;overflow:hidden}
+  html,body{height:100%;height:100dvh;background:#000;color:#fff;overflow:hidden}
   body{font-family:"Cormorant Garamond",Georgia,serif}
 
   /* put bg.mp4 (and optionally bg.jpg as a still fallback) next to this file */
@@ -36,7 +36,17 @@
   .corner{position:fixed;z-index:3;font-family:"Inter",system-ui,sans-serif;font-weight:300;font-size:.62rem;letter-spacing:.32em;
     text-transform:uppercase;color:rgba(255,255,255,.32)}
   .tl{top:28px;left:32px}.tr{top:28px;right:32px}.bl{bottom:28px;left:32px}.br{bottom:28px;right:32px}
-  @media (max-width:600px){.tr,.bl{display:none}.corner{font-size:.55rem}.tl{left:20px}.br{right:20px}}
+  @media (max-width:600px){
+    video{object-position:56% center}
+    .tr,.bl{display:none}
+    .corner{font-size:.55rem;letter-spacing:.28em}
+    .tl{top:calc(22px + env(safe-area-inset-top));left:22px}
+    .br{bottom:calc(22px + env(safe-area-inset-bottom));right:22px;letter-spacing:.28em}
+    main{padding:0 20px calc(16vh + env(safe-area-inset-bottom))}
+    h1{font-size:1.45rem;letter-spacing:.42em;text-indent:.42em;white-space:nowrap}
+    .rule{margin-top:18px;gap:12px}
+    .rule span{width:15vw}
+  }
 </style>
 </head>
 <body>
