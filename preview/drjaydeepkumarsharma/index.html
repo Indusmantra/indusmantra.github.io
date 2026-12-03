@@ -24,7 +24,7 @@ html[lang=hi] [data-l=hi],html[lang=en] [data-l=en]{display:revert}
 *{box-sizing:border-box;margin:0;padding:0}
 html[lang=hi] [data-l=en],html[lang=en] [data-l=hi]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background-color:#F1F1F3;color:var(--ink);font-family:var(--fb);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 :lang(hi) body,html[lang=hi] body{font-family:"Mukta","Inter Tight",system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
@@ -65,7 +65,7 @@ nav .w{display:flex;justify-content:space-between;align-items:center;height:70px
 @media(min-width:860px){.navcall{display:inline-block}}
 
 /* hero */
-.hero{position:relative;z-index:30;overflow:hidden;isolation:isolate;--p:0;padding:70px 0 0;background:radial-gradient(70% 60% at 72% 42%,#F7F7F9 0,var(--bg) 70%)}
+.hero{position:relative;z-index:30;overflow:hidden;isolation:isolate;--p:0;padding:70px 0 0}
 .hgrid{display:grid;align-items:center}
 @media(min-width:980px){.hero{min-height:min(100vh,940px);display:flex;flex-direction:column;justify-content:center;padding-bottom:40px}.hgrid{grid-template-columns:1.02fr .98fr;gap:20px}}
 .stage{position:relative;width:min(100%,640px);margin:4px auto 0;aspect-ratio:1/1.56}
@@ -207,7 +207,7 @@ section{padding:92px 0;position:relative}
 .reg{display:inline-flex;margin-top:4px;font-size:.82rem;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:.4rem .9rem}
 
 /* reviews */
-.rv{background:var(--paper)}
+.rv{background:rgba(250,250,252,.72)}
 .score{display:flex;flex-wrap:wrap;align-items:flex-end;gap:30px;margin-bottom:40px}
 .score .big{display:block;font-family:var(--fd);font-size:clamp(5rem,16vw,8.5rem);line-height:1}
 .score .big small{font-size:.32em;color:var(--coral);margin-left:.12em}
@@ -267,20 +267,21 @@ details p{margin-top:10px;color:var(--mute)}
 .film .btn.g{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .opener{padding:150px 0 64px;min-height:min(92vh,780px);display:flex;align-items:flex-end}
 .opener>.w{position:relative}
-.opener .bg{object-position:38% 28%}
-.opener::after{background:linear-gradient(180deg,rgba(11,20,36,.2) 0%,rgba(11,20,36,.55) 42%,rgba(11,20,36,.96) 82%)}
+.opener .bg{object-position:50% 20%}
+.opener .bg{height:62%}
+.opener::after{background:linear-gradient(180deg,rgba(11,20,36,.15) 0%,rgba(11,20,36,.3) 30%,rgba(11,20,36,.92) 58%,#0B1424 64%)}
 .opener .plain{border-color:rgba(255,255,255,.2)}
 .opener .plain .big{color:var(--coral2)}
 .opener .plain p{color:#D3DAE6}
 .opener .plain p b{color:#fff}
-@media(min-width:860px){.opener{align-items:center;padding:110px 0;min-height:640px}.opener .plain{max-width:640px;margin-left:auto}.opener .bg{width:56%;right:auto;object-position:50% 30%}
+@media(min-width:860px){.opener{align-items:center;padding:110px 0;min-height:640px}.opener .plain{max-width:640px;margin-left:auto}.opener .bg{width:56%;height:100%;right:auto;object-position:50% 25%}
 .opener::after{background:linear-gradient(90deg,rgba(11,20,36,0) 0,rgba(11,20,36,.15) 30%,rgba(11,20,36,.85) 50%,#0B1424 57%),linear-gradient(0deg,rgba(11,20,36,.5),transparent 30%)}}
 .still{position:relative;margin:0 0 40px;border-radius:4px;overflow:hidden;aspect-ratio:4/3.4;background:#0B1424}
-.still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 .still::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,20,36,.94) 0,rgba(11,20,36,.45) 48%,transparent 75%)}
 .still figcaption{position:absolute;z-index:1;left:22px;right:22px;bottom:20px;font-family:var(--fd);font-style:italic;font-size:clamp(1.35rem,3.6vw,2.2rem);line-height:1.2;color:#fff;max-width:26ch}
 :lang(hi) .still figcaption{font-family:"Mukta",sans-serif;font-style:normal;font-weight:500;line-height:1.4}
-@media(min-width:860px){.still{aspect-ratio:21/8}.still img{object-position:50% 28%}.still::after{background:linear-gradient(90deg,rgba(11,20,36,.92) 0,rgba(11,20,36,.5) 38%,transparent 65%)}.still figcaption{left:44px;bottom:auto;top:50%;transform:translateY(-50%)}}
+@media(min-width:860px){.still{aspect-ratio:21/8}.still img{left:auto;width:58%;object-position:50% 30%}.still::after{background:linear-gradient(90deg,#0B1424 0,#0B1424 42%,rgba(11,20,36,.55) 52%,transparent 70%)}.still figcaption{left:44px;bottom:auto;top:50%;transform:translateY(-50%)}}
 .band>.bandbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:0;filter:grayscale(1) contrast(1.05);opacity:.6}
 .band::before{z-index:1;background:linear-gradient(180deg,rgba(14,26,46,.62),rgba(14,26,46,.88) 30%,rgba(14,26,46,.96)),radial-gradient(50% 60% at 85% 10%,rgba(226,81,59,.22),transparent 70%)!important}
 .band>.w{z-index:2}
@@ -291,6 +292,65 @@ details p{margin-top:10px;color:var(--mute)}
 .closer .lead{color:#D3DAE6;margin:1rem 0 1.8rem}
 .closer h2{max-width:16ch}
 @media(min-width:860px){.closer{align-items:center;padding:120px 0}.closer .bg{object-position:50% 58%}.closer::after{background:linear-gradient(90deg,rgba(11,20,36,.94) 0,rgba(11,20,36,.6) 42%,rgba(11,20,36,.1) 75%),linear-gradient(0deg,rgba(11,20,36,.5),transparent 40%)}}
+
+/* background: EEG chart paper */
+body,.hero{background-color:#F1F1F3;background-image:linear-gradient(rgba(29,58,102,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(29,58,102,.11) 1px,transparent 1px),linear-gradient(rgba(226,81,59,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(226,81,59,.07) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-attachment:fixed}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(42% 55% at 72% 40%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),radial-gradient(60% 40% at 0 100%,rgba(226,81,59,.07),transparent 70%)}
+@media(max-width:979px){.hero::before{background:radial-gradient(70% 34% at 50% 22%,rgba(255,255,255,.95),rgba(255,255,255,0) 72%),radial-gradient(80% 30% at 0 100%,rgba(226,81,59,.07),transparent 70%)}}
+.brain img{mix-blend-mode:multiply}
+section:not(.film):not(.band):not(.hero){isolation:isolate}
+section:not(.film):not(.band):not(.hero)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 60% at 50% 0,rgba(255,255,255,.7),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:45;pointer-events:none;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .1 0 0 0 0 .18 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* seizure band v2: swipe steps + timer */
+@media(max-width:859px){.band>.bandbg{height:600px;opacity:.8}.band::before{background:linear-gradient(180deg,rgba(14,26,46,.35) 0,rgba(14,26,46,.8) 300px,#0E1A2E 600px),radial-gradient(70% 40% at 95% 4%,rgba(226,81,59,.28),transparent 70%)!important}}
+.myth{justify-self:start;gap:.7rem;margin-top:10px;padding:.4rem 1.1rem .4rem .4rem;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.myth em{font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--coral);color:#fff;border-radius:99px;padding:.32rem .7rem}
+:lang(hi) .myth em{letter-spacing:0;text-transform:none;font-size:.8rem}
+.snav{display:flex;align-items:center;gap:14px;margin:6px 0 14px;font-size:.82rem;color:#9DB0D3}
+.sn-n b{font-family:var(--fd);font-size:1.5rem;color:#fff;font-weight:400}
+.sn-bar{flex:1;height:2px;background:rgba(255,255,255,.12);border-radius:2px;position:relative;overflow:hidden}
+.sn-bar b{position:absolute;inset:0 auto 0 0;width:20%;background:linear-gradient(90deg,var(--coral),var(--coral2));transition:width .35s}
+.sn-h{color:var(--coral2)}
+@media(min-width:720px){.snav{display:none}}
+.st{position:relative;overflow:hidden;background:linear-gradient(165deg,#1A2F57 0,#0F1C34 72%);transition:background .4s}
+.st::after{content:"";position:absolute;right:-35%;top:-45%;width:90%;height:90%;background:radial-gradient(circle,rgba(226,81,59,.3),transparent 65%);opacity:0;transition:opacity .6s;pointer-events:none}
+.st.on::after,.st:hover::after{opacity:1}
+.st b{font-size:4.4rem;line-height:.9;background:linear-gradient(180deg,#F2826A 10%,rgba(242,130,106,.18));-webkit-background-clip:text;background-clip:text;color:transparent}
+.st h3{font-size:1.25rem;margin-top:1.1rem}
+.st p{font-size:.98rem;color:#C2CCDD}
+@media(max-width:719px){
+.steps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;background:none;border-radius:0;margin:0 -16px;padding:2px 16px 12px;scrollbar-width:none;overscroll-behavior-x:contain}
+.steps::-webkit-scrollbar{display:none}
+.st{flex:0 0 80%;scroll-snap-align:start;scroll-margin-left:16px;border-radius:24px;min-height:240px;padding:28px 24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 30px 50px -30px rgba(0,0,0,.8)}
+.st:last-child{margin-right:16px}}
+.sos{gap:18px;padding:20px;border-radius:24px}
+@media(min-width:860px){.sos{grid-template-columns:1.05fr 1fr;gap:32px;padding:28px 32px}}
+.sos-t{display:grid;gap:16px;align-content:center}
+.timer{display:flex;align-items:center;gap:18px;padding:16px;border-radius:20px;background:rgba(8,14,28,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);transition:box-shadow .4s}
+.ring{position:relative;width:116px;height:116px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}
+.ring .trk{stroke:rgba(255,255,255,.1)}
+.ring .prg{stroke:var(--coral2);stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset .3s linear}
+.tt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.tt b{font-family:var(--fd);font-size:1.9rem;color:#fff;font-weight:400;font-variant-numeric:tabular-nums;line-height:1}
+.tt small{display:block;font-size:.7rem;color:#9DB0D3;margin-top:5px}
+.tctl{display:grid;gap:8px;min-width:0}
+.tctl .tl{color:#fff;font-size:1.02rem}
+.tm{font-size:.86rem;color:#C2CCDD;line-height:1.45}
+.timer .m1,.timer .b1,.timer .b2{display:none}
+.timer.over .m0{display:none}.timer.over .m1{display:inline;color:#fff;font-weight:600}
+.timer.s1 .b0,.timer.s2 .b0{display:none}.timer.s1 .b1,.timer.s2 .b2{display:inline}
+.tbtn{justify-self:start;min-height:46px;padding:.6rem 1.3rem;border:0;border-radius:99px;background:var(--coral);color:#fff;font:600 .92rem var(--fb);cursor:pointer;box-shadow:0 12px 26px -12px rgba(226,81,59,.9);transition:transform .2s}
+.tbtn:active{transform:scale(.96)}
+:lang(hi) .tbtn{font-family:"Mukta",sans-serif;font-size:1rem}
+.timer.s1 .tbtn{background:#fff;color:var(--ink);box-shadow:none}
+.timer.s1 .ring svg{animation:beat 1s ease-in-out infinite}
+@keyframes beat{50%{filter:drop-shadow(0 0 9px rgba(242,130,106,.75))}}
+.timer.over{box-shadow:inset 0 0 0 1.5px var(--coral2),0 0 50px -12px rgba(226,81,59,.9)}
+.timer.over .prg{stroke:#fff}
+@media(prefers-reduced-motion:reduce){.timer.s1 .ring svg{animation:none}}
 
 .foot{background:var(--ink);color:#AEBAD0;padding:48px 0 120px;font-size:.88rem}
 .foot .w{display:grid;gap:14px}
@@ -342,7 +402,7 @@ details p{margin-top:10px;color:var(--mute)}
   <div class="scrollhint" aria-hidden="true"><i></i><span data-l="hi">स्क्रॉल करें, सुकून देखें</span><span data-l="en">Scroll to calm the signal</span></div>
 </section>
 
-<section class="film opener"><img class="bg" src="/assets/drjaydeepkumarsharma/calm.webp" alt="" width="1400" height="1750" loading="lazy"><div class="w">
+<section class="film opener"><img class="bg" src="/assets/drjaydeepkumarsharma/relief.webp" alt="" width="2000" height="1335" loading="lazy"><div class="w">
   <div class="plain reveal">
     <span class="big"><span data-l="hi">आसान शब्दों में</span><span data-l="en">In plain words</span></span>
     <p><span data-l="hi"><b>न्यूरोलॉजिस्ट यानी दिमाग़, रीढ़ और नसों के डॉक्टर।</b> बार-बार सिरदर्द या माइग्रेन, दौरे पड़ना, लकवे के बाद की देखभाल, हाथ-पैरों तक जाता दर्द, सुन्नपन या हाथ काँपना, तो यही सही डॉक्टर हैं। इलाज ज़्यादातर दवाओं और जाँच से होता है, ऑपरेशन से नहीं।</span><span data-l="en"><b>A neurologist is a doctor for the brain, spine and nerves.</b> Headaches or migraines that keep coming back, seizures, care after a stroke, pain that runs into your arms or legs, numbness, or a tremor: this is the right doctor. Treatment is mostly with medicines and tests, not surgery.</span></p>
@@ -352,7 +412,7 @@ details p{margin-top:10px;color:var(--mute)}
 <section id="symptoms" style="padding-top:60px"><div class="w">
   <div class="sh reveal"><span class="eyebrow"><i></i><span data-l="hi">कब दिखाएँ</span><span data-l="en">What brings you in</span></span>
     <h2><span data-l="hi">शोर को <em>शांत</em> करना ही इलाज है</span><span data-l="en">Turning the noise <em>into calm</em></span></h2></div>
-  <figure class="still reveal"><img src="/assets/drjaydeepkumarsharma/temples.webp" alt="" width="1400" height="1750" loading="lazy"><figcaption><span data-l="hi">जब दर्द बार-बार लौटे, तो उसका कारण जानना ज़रूरी है।</span><span data-l="en">When the pain keeps coming back, it is time to find the cause.</span></figcaption></figure>
+  <figure class="still reveal"><img src="/assets/drjaydeepkumarsharma/smile.webp" alt="" width="1400" height="1000" loading="lazy"><figcaption><span data-l="hi">सही जाँच, सामान्य दिनों की ओर पहला क़दम है।</span><span data-l="en">The right diagnosis is the first step back to normal days.</span></figcaption></figure>
   <div class="rows">
     <div class="row reveal"><span class="n">01</span><h3><span data-l="hi">माइग्रेन और सिरदर्द</span><span data-l="en">Migraine &amp; headache</span></h3><p><span data-l="hi">बार-बार लौटने वाला सिरदर्द, आधे सिर में धड़कता दर्द, जी मिचलाना या रोशनी से परेशानी।</span><span data-l="en">Headaches that keep coming back, one-sided throbbing pain, nausea, or light that hurts.</span></p><svg viewBox="0 0 150 34" aria-hidden="true"><path class="s1" d="M2 17h28l6-12 7 24 6-18 5 6h22l5-10 6 20 5-10h58"/><path class="s2" d="M2 17h146"/></svg></div>
     <div class="row reveal"><span class="n">02</span><h3><span data-l="hi">दौरे और मिर्गी</span><span data-l="en">Seizures &amp; epilepsy</span></h3><p><span data-l="hi">झटके आना, अचानक बेहोशी या कुछ पल के लिए सुध खो देना।</span><span data-l="en">Fits, jerking, sudden blackouts or moments of blank staring.</span></p><svg viewBox="0 0 150 34" aria-hidden="true"><path class="s1" d="M2 17h18l4-14 4 28 4-26 4 24 4-22 4 20 4-16 4 12 4-8h94"/><path class="s2" d="M2 17h146"/></svg></div>
@@ -368,9 +428,10 @@ details p{margin-top:10px;color:var(--mute)}
   <div class="sh reveal"><span class="eyebrow"><i></i><span data-l="hi">डॉक्टर की सलाह</span><span data-l="en">Doctor's advice</span></span>
     <h2><span data-l="hi">दौरा पड़े तो <em>क्या करें</em></span><span data-l="en">If someone has a seizure, <em>do this</em></span></h2>
     <p class="lead"><span data-l="hi">दौरा देखकर घबराहट होती है। सही प्राथमिक उपचार मरीज़ को चोट से बचाता है।</span><span data-l="en">A seizure is frightening to watch. The right first aid keeps the person safe from injury.</span></p>
-    <span class="myth"><span data-l="hi"><s>जूता या प्याज़ सुँघाना</s> दौरा नहीं रोकता</span><span data-l="en"><s>Shoes or onions</s> do not stop a seizure</span></span>
+    <span class="myth"><em><span data-l="hi">मिथक</span><span data-l="en">Myth</span></em><span data-l="hi"><s>जूता या प्याज़ सुँघाना</s> दौरा नहीं रोकता</span><span data-l="en"><s>Shoes or onions</s> do not stop a seizure</span></span>
   </div>
-  <div class="steps reveal">
+  <div class="snav" aria-hidden="true"><span class="sn-n"><b id="snI">01</b> / 05</span><i class="sn-bar"><b id="snB"></b></i><span class="sn-h"><span data-l="hi">स्वाइप करें</span><span data-l="en">Swipe</span> →</span></div>
+  <div class="steps reveal" id="steps">
     <div class="st"><b>1</b><h3><span data-l="hi">जगह सुरक्षित करें</span><span data-l="en">Make space</span></h3><p><span data-l="hi">आस-पास की सख़्त या नुकीली चीज़ें धीरे से हटा दें।</span><span data-l="en">Gently move hard or sharp things out of the way.</span></p></div>
     <div class="st"><b>2</b><h3><span data-l="hi">करवट दिलाएँ</span><span data-l="en">Turn on the side</span></h3><p><span data-l="hi">हो सके तो धीरे से एक तरफ़ करवट दिला दें।</span><span data-l="en">If you can, gently roll the person onto their side.</span></p></div>
     <div class="st"><b>3</b><h3><span data-l="hi">मुँह में कुछ नहीं</span><span data-l="en">Nothing in the mouth</span></h3><p><span data-l="hi">चम्मच, पानी, खाना या दवा, कुछ भी न डालें।</span><span data-l="en">No spoon, water, food or medicine.</span></p></div>
@@ -378,8 +439,17 @@ details p{margin-top:10px;color:var(--mute)}
     <div class="st"><b>5</b><h3><span data-l="hi">समय देखें</span><span data-l="en">Time it</span></h3><p><span data-l="hi">नोट करें कि दौरा कितनी देर चला। डॉक्टर को बताएँ।</span><span data-l="en">Note how long it lasts and tell the doctor.</span></p></div>
   </div>
   <div class="sos reveal">
+    <div class="sos-t">
     <p><span data-l="hi"><b>5 मिनट से ज़्यादा चले, होश आने से पहले दूसरा दौरा पड़े, या साँस लेने या होश में आने में तकलीफ़ हो:</b> तुरंत इमरजेंसी मदद लें।</span><span data-l="en"><b>Lasts more than 5 minutes, another starts before they recover, or they struggle to breathe or wake up:</b> get emergency help immediately.</span></p>
     <span class="n108"><small><span data-l="hi">एम्बुलेंस</span><span data-l="en">Ambulance</span></small>108</span>
+    </div>
+    <div class="timer" id="szt">
+      <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/><circle class="prg" id="szp" cx="60" cy="60" r="52"/></svg><span class="tt"><b id="szT">0:00</b><small><span data-l="hi">5:00 में से</span><span data-l="en">of 5:00</span></small></span></div>
+      <div class="tctl"><b class="tl"><span data-l="hi">दौरे का टाइमर</span><span data-l="en">Seizure timer</span></b>
+        <p class="tm"><span class="m0"><span data-l="hi">दौरा शुरू होते ही दबाएँ। 5 मिनट पूरे होने पर यह आपको सचेत करेगा।</span><span data-l="en">Tap when the seizure starts. It alerts you when 5 minutes have passed.</span></span><span class="m1"><span data-l="hi">5 मिनट हो गए। अभी 108 पर कॉल करें।</span><span data-l="en">5 minutes have passed. Call 108 now.</span></span></p>
+        <button type="button" class="tbtn" id="szB"><span class="b0"><span data-l="hi">टाइमर शुरू करें</span><span data-l="en">Start timer</span></span><span class="b1"><span data-l="hi">रोकें</span><span data-l="en">Stop</span></span><span class="b2"><span data-l="hi">फिर से शुरू करें</span><span data-l="en">Reset</span></span></button>
+      </div>
+    </div>
   </div>
   <p class="src"><span data-l="hi">दौरे में प्राथमिक उपचार पर डॉ. जयदीप शर्मा की गूगल पोस्ट (नवंबर 2026) से। दौरे के बाद कारण जानने के लिए न्यूरोलॉजिस्ट से जाँच कराएँ।</span><span data-l="en">From Dr Jaydeep Sharma's Google post "Seizure First Aid" (Nov 2026). Afterwards, see a neurologist to find the cause.</span></p>
 </div></section>
@@ -469,15 +539,16 @@ details p{margin-top:10px;color:var(--mute)}
 </div>
 
 <script>/* Indus Mantra base kit behaviours, driven by data attributes:
-   .lang button[data-set=hi|en]   language switch (remembered per visitor)
+   .lang button[data-set=hi|en]   language switch (page always opens in Hindi)
    [data-hours] li[data-d=0-6]    today's row gets .today
    button[data-map="embed url"]   map iframe loads on tap
    .reveal                        gets .on when scrolled into view
    [data-stick="#hero"]           gets .stuck once that element is scrolled past */
 (function(){
   var root=document.documentElement,btns=document.querySelectorAll(".lang button[data-set]");
-  function set(l){root.lang=l;btns.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.set===l)});try{localStorage.setItem("lang",l)}catch(e){}}
-  try{var s=localStorage.getItem("lang");if(s==="en"||s==="hi")set(s)}catch(e){}
+  /* Always opens in Hindi (the user's rule); the switch only changes the current view and is not remembered. */
+  function set(l){root.lang=l;btns.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.set===l)})}
+  set("hi");
   btns.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.set)})});
   document.querySelectorAll('[data-hours] li[data-d="'+new Date().getDay()+'"]').forEach(function(li){li.classList.add("today")});
   document.querySelectorAll("button[data-map]").forEach(function(m){m.addEventListener("click",function(){m.innerHTML='<iframe title="Map" loading="lazy" src="'+m.dataset.map+'"></iframe>'},{once:true})});
@@ -502,6 +573,26 @@ details p{margin-top:10px;color:var(--mute)}
   var hero=document.getElementById("top"),ticking=false;
   function upd(){var p=Math.min(1,Math.max(0,scrollY/(hero.offsetHeight*.5)));hero.style.setProperty("--p",p.toFixed(3));ticking=false}
   addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});upd();
+})();
+</script>
+<script>
+(function(){
+  var st=document.getElementById("steps"),I=document.getElementById("snI"),B=document.getElementById("snB");
+  if(st){var cs=st.children,tk=false;
+    function sync(){tk=false;var w=cs[0].offsetWidth+12,i=Math.max(0,Math.min(cs.length-1,Math.round(st.scrollLeft/w)));
+      if(st.scrollLeft+st.clientWidth>=st.scrollWidth-4)i=cs.length-1;
+      I.textContent="0"+(i+1);B.style.width=((i+1)/cs.length*100)+"%";
+      for(var k=0;k<cs.length;k++)cs[k].classList.toggle("on",k===i&&innerWidth<720)}
+    st.addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(sync)}},{passive:true});sync()}
+  var T=document.getElementById("szt"),P=document.getElementById("szp"),L=document.getElementById("szT"),btn=document.getElementById("szB"),C=326.7,t0=0,h=null;
+  if(!T)return;
+  function fmt(x){return Math.floor(x/60)+":"+("0"+Math.floor(x%60)).slice(-2)}
+  function draw(){var e=(Date.now()-t0)/1000;L.textContent=fmt(e);P.style.strokeDashoffset=(C*(1-Math.min(e/300,1))).toFixed(1);
+    if(e>=300&&!T.classList.contains("over")){T.classList.add("over");try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(x){}}}
+  btn.addEventListener("click",function(){
+    if(T.classList.contains("s1")){clearInterval(h);T.classList.remove("s1");T.classList.add("s2")}
+    else if(T.classList.contains("s2")){T.className="timer";L.textContent="0:00";P.style.strokeDashoffset=C}
+    else{t0=Date.now();T.classList.add("s1");h=setInterval(draw,250);draw()}});
 })();
 </script>
 </body>
