@@ -5,19 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Indus Mantra</title>
 <meta name="description" content="Indus Mantra">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://indusmantra.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Indus Mantra">
+<meta property="og:url" content="https://indusmantra.com/">
+<meta property="og:image" content="https://indusmantra.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>document.documentElement.className='js'</script>
+<noscript><style>#still{opacity:1!important}</style></noscript>
 <link rel="preload" as="image" href="bg-m.jpg" media="(max-width:700px)" fetchpriority="high">
 <link rel="preload" as="image" href="bg.jpg" media="(min-width:701px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Inter:wght@300&display=swap" rel="stylesheet">
+<link id="fonts" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Inter:wght@300&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Inter:wght@300&display=swap" rel="stylesheet"></noscript>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%;height:100dvh;background:#000 url(bg.jpg) 50% 50%/cover no-repeat;color:#fff;overflow:hidden}
+  html,body{height:100%;height:100dvh;background:#000;color:#fff;overflow:hidden}
   body{font-family:"Cormorant Garamond",Georgia,serif}
 
-  /* put bg.mp4 (and optionally bg.jpg as a still fallback) next to this file */
-  video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity 1.2s ease}
-  video.ready{opacity:1}
+  /* the living Earth: a canvas draws bg.jpg / bg-m.jpg; #still is the plain picture if the canvas cannot run */
+  #sky,#still{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+  #sky{display:block}
+  #still{background:url(bg.jpg) 50% 50%/cover no-repeat;opacity:0;transition:opacity 1.6s ease}
+  .still #still{opacity:1}.still #sky{display:none}
 
   .shade{position:fixed;inset:0;z-index:1;pointer-events:none;
     background:
@@ -39,7 +55,6 @@
     text-transform:uppercase;color:rgba(255,255,255,.32)}
   .tl{top:28px;left:32px}.tr{top:28px;right:32px}.bl{bottom:28px;left:32px}.br{bottom:28px;right:32px}
   @media (max-width:600px){
-    html,body{background-image:url(bg-m.jpg)}
     .tr,.bl{display:none}
     .corner{font-size:.55rem;letter-spacing:.28em}
     .tl{top:calc(22px + env(safe-area-inset-top));left:22px}
@@ -90,19 +105,67 @@
     .dock .send{grid-column:2;grid-row:3;align-self:end;margin:0}
     .dock .f{font-size:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);width:100%}
     .dock .f:focus{border-bottom-color:#e8b45a}
+    body:has(.dock.open) .br{opacity:0!important}
     .toast{bottom:calc(98px + env(safe-area-inset-bottom) + var(--kb,0px));font-size:.6rem;letter-spacing:.14em;text-indent:.14em;white-space:nowrap;padding:13px 18px}
     main{padding-bottom:calc(16vh + 40px + env(safe-area-inset-bottom))}
   }
 
-  /* hide the iOS play button if autoplay is blocked (e.g. Low Power Mode) */
-  video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
+  @media (max-width:700px){#still{background-image:url(bg-m.jpg)}}
+
+  /* ---- opening, gleam and button light ---- */
+  @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+  h1{white-space:nowrap}
+  h1 span{display:inline-block;text-indent:0;color:transparent;
+    background-image:linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,253,244,.95) 50%,rgba(255,255,255,0) 58%),linear-gradient(180deg,#fff7e8 0%,#e8cf9f 55%,#9c7a45 100%);
+    background-size:420% 100%,100% 100%;background-position:130% 0,0 0;background-repeat:no-repeat;
+    -webkit-background-clip:text;background-clip:text}
+  main{transform:translate3d(var(--mx,0px),var(--my,0px),0)}
+
+  .js h1 span,.js .corner,.js .dock,.js .rule b,.js .rule span{opacity:0}
+  .js.go h1 span{animation:rise 1.5s cubic-bezier(.16,.8,.24,1) calc(1.9s + var(--i)*.085s) both,gleam 12s linear calc(6.2s + var(--i)*.075s) infinite}
+  .js.go .rule b{animation:gem 1s cubic-bezier(.16,.8,.24,1) 2.9s both}
+  .js.go .rule span{animation:draw 1.4s cubic-bezier(.6,0,.1,1) 3.05s both}
+  .js.go .rule span:first-child{transform-origin:100% 50%}.js.go .rule span:last-child{transform-origin:0 50%}
+  .js.go .dock{animation:dockin 1.3s cubic-bezier(.16,.8,.24,1) 3.3s both}
+  .js.go .corner{animation:fade 1.8s ease 3.7s both}
+  @keyframes rise{from{opacity:0;translate:0 .34em;filter:blur(9px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+  @keyframes gleam{0%{background-position:130% 0,0 0}11%,100%{background-position:-30% 0,0 0}}
+  @keyframes gem{from{opacity:0;scale:0}to{opacity:1;scale:1}}
+  @keyframes draw{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+  @keyframes dockin{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+
+  .dock{transition:width .9s cubic-bezier(.77,0,.18,1),height .9s cubic-bezier(.77,0,.18,1),border-radius .9s cubic-bezier(.77,0,.18,1),box-shadow .6s,background .6s,border-color .6s}
+  .dock::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .6s;
+    background:conic-gradient(from var(--a),transparent 0 58%,rgba(232,180,90,.25) 70%,#f6d58e 84%,#fffaf0 88%,transparent 90%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+  .dock:not(.open):has(.lbl:focus-visible){border-color:rgba(232,180,90,.35)}
+  .dock:not(.open):has(.lbl:focus-visible)::before{opacity:1;animation:orbit 3.2s linear infinite}
+  @media (hover:hover){
+    .dock:not(.open):hover{border-color:rgba(232,180,90,.35)}
+    .dock:not(.open):hover::before{opacity:1;animation:orbit 3.2s linear infinite}
+  }
+  .lap .dock:not(.open):not(:hover)::before{animation:once 3.4s cubic-bezier(.45,0,.3,1) both}
+  @keyframes orbit{to{--a:360deg}}
+  @keyframes once{0%{opacity:0;--a:0deg}18%,70%{opacity:1}100%{opacity:0;--a:400deg}}
+  .dock .lbl{outline:none}
+  .dock .in{visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+  .dock.open .in{visibility:visible;transition:opacity .2s .35s,visibility 0s}
+  .dock .in>.f,.dock .in>.sep,.dock .in>.send{opacity:0;translate:0 8px}
+  .dock.open .in>.f,.dock.open .in>.sep,.dock.open .in>.send{opacity:1;translate:0 0;
+    transition:opacity .7s ease var(--d,.4s),translate .8s cubic-bezier(.16,.8,.24,1) var(--d,.4s),border-color .3s,transform .3s}
+  .dock .n{--d:.42s}.dock .n+.sep{--d:.5s}.dock .p{--d:.56s}.dock .p+.sep{--d:.64s}.dock .m{--d:.7s}.dock .send{--d:.86s}
+  .dock.open .in>.send[disabled]{opacity:.5}
+
+  @media (prefers-reduced-motion:reduce){
+    .js h1 span,.js .corner,.js .dock,.js .rule b,.js .rule span{opacity:1;animation:none!important}
+    .dock::before{animation:none!important}
+  }
 </style>
 </head>
 <body>
-<video id="bg" autoplay muted loop playsinline preload="auto" poster="bg.jpg">
-  <source src="bg-m.mp4" type="video/mp4" media="(max-width:700px)">
-  <source src="bg.mp4" type="video/mp4">
-</video>
+<div id="still"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
 <div class="shade"></div>
 <div class="grain"></div>
 
@@ -111,7 +174,7 @@
 <div class="corner br">MMXXVI</div>
 
 <main>
-  <h1>Indus Mantra</h1>
+  <h1 aria-label="Indus Mantra"><span aria-hidden="true" style="--i:0">I</span><span aria-hidden="true" style="--i:1">n</span><span aria-hidden="true" style="--i:2">d</span><span aria-hidden="true" style="--i:3">u</span><span aria-hidden="true" style="--i:4">s</span> <span aria-hidden="true" style="--i:5">M</span><span aria-hidden="true" style="--i:6">a</span><span aria-hidden="true" style="--i:7">n</span><span aria-hidden="true" style="--i:8">t</span><span aria-hidden="true" style="--i:9">r</span><span aria-hidden="true" style="--i:10">a</span></h1>
   <div class="rule"><span></span><b></b><span></span></div>
 </main>
 
@@ -155,21 +218,13 @@
     var btn=form.querySelector('.send');btn.disabled=true;
     var body=new URLSearchParams({name:n,phone:p,message:m,page:location.href});
     fetch(HOOK,{method:'POST',mode:'no-cors',body:body}).then(function(){
-      dock.classList.remove('open');form.reset();say('Thank you \u2014 we\u2019ll contact you soon');
+      dock.classList.remove('open');form.reset();dispatchEvent(new Event('im:pulse'));say('Thank you \u2014 we\u2019ll contact you soon');
     }).catch(function(){
       say('Could not send. Please try again in a moment.',true);
     }).then(function(){btn.disabled=false});
   };
 })();
 </script>
-<script>
-  var v=document.getElementById('bg');
-  function show(){v.classList.add('ready')}
-  if(v.readyState>=3)show();else v.addEventListener('canplay',show);
-  v.play&&v.play().catch(function(){show()});
-  // if the phone blocked autoplay, start the video on the first touch
-  function kick(){if(v.paused){v.play().catch(function(){})}}
-  ['touchstart','pointerdown','click','scroll'].forEach(function(t){document.addEventListener(t,kick,{once:true,passive:true})});
-</script>
+<script src="earth.js"></script>
 </body>
 </html>
